@@ -1,0 +1,176 @@
+<!-- All Suggested Friends Page -->
+<main class="min-h-screen bg-slate-100 px-3 py-6 sm:px-5 sm:py-8">
+  <div class="mx-auto w-full max-w-5xl">
+    <!-- Back To Feed -->
+    <button
+      type="button"
+      routerLink="/feed"
+      class="group mb-5 inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-600 shadow-sm transition-all duration-300 hover:-translate-x-1 hover:border-blue-200 hover:bg-blue-50 hover:text-blue-600"
+    >
+      <i
+        class="fa-solid fa-arrow-left text-xs transition-transform duration-300 group-hover:-translate-x-0.5"
+      ></i>
+      Back To Feed
+    </button>
+
+    <!-- Main Container -->
+    <section class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
+      <!-- Header -->
+      <div class="p-4 sm:p-6">
+        <div class="mb-5 flex items-center justify-between gap-3">
+          <div class="flex min-w-0 items-center gap-3">
+            <div
+              class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600"
+            >
+              <i class="fa-solid fa-users text-lg"></i>
+            </div>
+
+            <div class="min-w-0">
+              <h1 class="text-base font-extrabold text-slate-800 sm:text-xl">
+                All Suggested Friends
+              </h1>
+
+              <p class="mt-0.5 text-xs text-slate-500">Discover people and grow your community</p>
+            </div>
+          </div>
+
+          <!-- Suggestions Count -->
+          <span
+            class="shrink-0 rounded-full bg-blue-50 px-3 py-1.5 text-xs font-bold text-blue-600"
+          >
+            {{ suggestions().length }}
+          </span>
+        </div>
+
+        <!-- Search -->
+        <div class="group relative">
+          <i
+            class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-sm text-slate-400 transition-colors duration-300 group-focus-within:text-blue-600"
+          ></i>
+
+          <input
+             [(ngModel)]="searchWord"
+            type="text"
+            placeholder="Search by name or username..."
+            class="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pl-11 pr-4 text-sm text-slate-700 outline-none transition-all duration-300 placeholder:text-slate-400 focus:border-blue-400 focus:bg-white focus:ring-4 focus:ring-blue-50"
+          />
+        </div>
+      </div>
+
+      <!-- Users Grid -->
+      <div class="grid grid-cols-1 gap-3 px-4 pb-5 sm:grid-cols-2 sm:px-5 sm:pb-6">
+        @for (user of suggestions() | follow : searchWord(); track user._id) {
+          <!-- User Card -->
+          <article
+            class="group rounded-xl border border-slate-200 bg-white p-3.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-md sm:p-4"
+          >
+            <!-- User Main Info -->
+            <div class="flex items-center gap-3">
+              <!-- Avatar -->
+              <div class="relative shrink-0">
+                <img
+                  (click)="gotoUserProfile(user._id)"
+                  [src]="user.photo"
+                  [alt]="user.name"
+                  class="cursor-pointer h-12 w-12 rounded-full border-2 border-white object-cover shadow-sm transition-transform duration-300 group-hover:scale-105 sm:h-14 sm:w-14"
+                />
+              </div>
+
+              <!-- Name & Username -->
+              <div class="min-w-0 flex-1">
+                <h2
+                  (click)="gotoUserProfile(user._id)"
+                  class="cursor-pointer truncate text-sm font-bold text-slate-800 transition-colors duration-300 group-hover:text-blue-600"
+                >
+                  {{ user.name }}
+                </h2>
+
+                <p
+                  (click)="gotoUserProfile(user._id)"
+                  class="cursor-pointer mt-1 truncate text-xs text-slate-400"
+                >
+                  @{{ user.username }}
+                </p>
+              </div>
+
+              <button
+                (click)="followUnfollowUser(user._id)"
+                type="button"
+                class="cursor-pointer shrink-0 rounded-lg px-2.5 py-1.5 text-[10px] font-bold transition-all duration-300 active:scale-95"
+                [class.bg-blue-600]="followingUsers()[user._id]"
+                [class.text-white]="followingUsers()[user._id]"
+                [class.bg-blue-50]="!followingUsers()[user._id]"
+                [class.text-blue-600]="!followingUsers()[user._id]"
+              >
+                @if (followingUsers()[user._id]) {
+                  <i class="fa-solid fa-check mr-1"></i>
+                  Following
+                } @else {
+                  <i class="fa-solid fa-user-plus mr-1"></i>
+                  Follow
+                }
+              </button>
+            </div>
+
+            <!-- User Stats -->
+            <div class="mt-3 flex flex-wrap items-center gap-2">
+              <span
+                class="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-medium text-slate-600"
+              >
+                {{ user.followersCount }} followers
+              </span>
+
+              <span
+                class="rounded-full bg-blue-50 px-2.5 py-1 text-[11px] font-medium text-blue-600"
+              >
+                <i class="fa-solid fa-users mr-1 text-[10px]"></i>
+                {{ user.mutualFollowersCount }} mutual
+              </span>
+            </div>
+          </article>
+        }
+      </div>
+
+      <!-- Load More Button -->
+      <div class="border-t border-slate-100 p-4 sm:p-5">
+        <button
+          (click)="getUsers()"
+          type="button"
+          [class.opacity-60]="isLoading()"
+          [disabled]="isLoading()"
+          class="group flex w-full items-center justify-center gap-2.5 rounded-xl bg-blue-50 py-3.5 text-sm font-bold text-blue-600 transition-all duration-300 hover:bg-blue-100/70 hover:text-blue-700 active:scale-[0.99]"
+        >
+          Load More Users
+
+          @if (isLoading()) {
+            <span class="flex items-center justify-center gap-2">
+              @if (isLoading()) {
+                <svg
+                  class="h-5 w-5 animate-spin"
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                >
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="10"
+                    stroke="currentColor"
+                    stroke-width="4"
+                    class="opacity-25"
+                  ></circle>
+
+                  <path fill="currentColor" class="opacity-75" d="M4 12a8 8 0 018-8v8H4z"></path>
+                </svg>
+              }
+            </span>
+          } @else {
+            <i
+              class="fa-solid fa-chevron-down text-xs transition-transform duration-300 group-hover:translate-y-1"
+            ></i>
+          }
+        </button>
+      </div>
+    </section>
+  </div>
+</main>

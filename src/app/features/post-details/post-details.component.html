@@ -1,0 +1,774 @@
+<!-- Single Post Page -->
+
+<main class="post-details-theme min-h-screen w-full px-3 py-5 sm:px-5 sm:py-8">
+  <div class="mx-auto w-full max-w-2xl">
+    <!-- Back Button -->
+    <button
+      type="button"
+      routerLink="/feed"
+      class="group mb-5 inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-600 shadow-sm transition-all duration-300 hover:-translate-x-1 hover:border-blue-200 hover:bg-blue-50 hover:text-blue-600"
+    >
+      <i
+        class="fa-solid fa-arrow-left text-xs transition-transform duration-300 group-hover:-translate-x-0.5"
+      ></i>
+      Back
+    </button>
+
+    <!-- Post Card -->
+    @if (postData(); as post) {
+      <article
+        class="overflow-visible rounded-2xl border border-slate-200/80 bg-white shadow-sm transition-shadow duration-300 hover:shadow-lg hover:shadow-slate-200/50"
+      >
+        <div class="p-4 sm:p-5">
+          <!-- Post Header -->
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex min-w-0 items-center gap-3">
+              <!-- User Avatar -->
+              <div
+                class="group h-11 w-11 shrink-0 overflow-hidden rounded-full border-2 border-white shadow-sm transition-all duration-300 hover:scale-105 hover:shadow-md"
+              >
+                @if (postData()?.user?._id) {
+                  <img
+                    (click)="gotoUserProfile(postData()!.user._id)"
+                    [src]="postData()!.user.photo"
+                    [alt]="postData()!.user.name"
+                    class="cursor-pointer h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  />
+                }
+              </div>
+
+              <!-- User Info -->
+              <div class="min-w-0">
+                <div (click)="gotoUserProfile(postData()!.user._id)" class="flex flex-wrap items-center gap-1.5">
+                  <h4 class="cursor-pointer truncate text-sm font-extrabold text-slate-900">
+                    {{ post.user.name }}
+                  </h4>
+
+                  <i class="fa-solid fa-circle-check text-[11px] text-blue-500"></i>
+                </div>
+
+                <div class="mt-1 flex flex-wrap items-center gap-1.5 text-[11px] text-slate-400">
+                  <span>{{ post.createdAt | timeAgo: currentTime() }}</span>
+                  <span>·</span>
+                  <i class="fa-solid fa-earth-americas"></i>
+                  <span>{{ post.privacy }}</span>
+
+                  @if (savedPosts().has(post._id)) {
+                    <span
+                      class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold transition-all duration-300"
+                    >
+                      <i class="fa-solid fa-bookmark text-[11px]"></i>
+                      Saved
+                    </span>
+                  }
+                </div>
+              </div>
+            </div>
+
+            <!-- Post Menu -->
+            <div class="relative shrink-0">
+              <button
+                type="button"
+                (click)="activeMenuPostId.set(activeMenuPostId() === post._id ? null : post._id)"
+                class="flex h-9 w-9 items-center justify-center rounded-xl text-slate-400 transition-all duration-200 hover:bg-slate-100 hover:text-slate-700 active:scale-95"
+              >
+                <i class="fa-solid fa-ellipsis text-base"></i>
+              </button>
+
+              @if (activeMenuPostId() === post._id) {
+                <div
+                  class="absolute right-0 top-full z-40 mt-2 w-44 rounded-xl border border-slate-100 bg-white p-1.5 shadow-lg shadow-slate-900/10"
+                >
+                  <button
+                    type="button"
+                    (click)="toggleSavedPost(post._id)"
+                    class="cursor-pointer flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-blue-50 hover:text-blue-600"
+                  >
+                    <i class="fa-regular fa-bookmark w-4 text-center"></i>
+
+                    <span>
+                      {{ savedPosts().has(post._id) ? 'Unsave Post' : 'Save Post' }}
+                    </span>
+                  </button>
+
+                  @if (post.user._id === userData()._id) {
+                    <button
+                      type="button"
+                      (click)="openEditPost(post)"
+                      class="cursor-pointer flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-blue-50 hover:text-blue-600"
+                    >
+                      <i class="fa-regular fa-pen-to-square w-4 text-center"></i>
+                      Edit Post
+                    </button>
+
+                    <div class="my-1 border-t border-slate-100"></div>
+
+                    <button
+                      type="button"
+                      (click)="activeMenuPostId.set(null); deletePost(post._id)"
+                      class="cursor-pointer flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium text-red-500 transition-colors hover:bg-red-50 hover:text-red-600"
+                    >
+                      <i class="fa-regular fa-trash-can w-4 text-center"></i>
+                      Delete Post
+                    </button>
+                  }
+                </div>
+              }
+            </div>
+          </div>
+
+          <!-- Post Content -->
+          @if (post.body) {
+            <div class="mt-5">
+              <p class="whitespace-pre-line break-words text-sm leading-7 text-slate-700">
+                {{ post.body }}
+              </p>
+            </div>
+          }
+
+          <!-- Shared Original Post -->
+          @if (post.isShare && post.sharedPost) {
+            <div class="mt-4 overflow-hidden rounded-2xl border border-slate-200 bg-slate-50">
+              <!-- Original Post Header -->
+              <div class="flex items-center gap-3 border-b border-slate-200 bg-white px-4 py-3">
+                <img
+                  [src]="post.sharedPost.user.photo"
+                  [alt]="post.sharedPost.user.name"
+                  class="h-10 w-10 rounded-full object-cover"
+                />
+
+                <div class="min-w-0 flex-1">
+                  <h4 class="truncate text-sm font-extrabold text-slate-900">
+                    {{ post.sharedPost.user.name }}
+                  </h4>
+
+                  <p class="text-xs text-slate-400">
+                    {{ post.sharedPost.user.username }}
+                  </p>
+                </div>
+
+                <span class="rounded-full bg-blue-50 px-3 py-1 text-[10px] font-bold text-blue-600">
+                  Original Post
+                </span>
+              </div>
+
+              <!-- Original Post Content -->
+              @if (post.sharedPost.body) {
+                <p
+                  class="whitespace-pre-line break-words px-4 py-3 text-sm leading-7 text-slate-700"
+                >
+                  {{ post.sharedPost.body }}
+                </p>
+              }
+
+              <!-- Original Post Image -->
+              @if (post.sharedPost.image) {
+                <img
+                  [src]="post.sharedPost.image"
+                  alt="Shared original post image"
+                  class="max-h-[500px] w-full bg-slate-100 object-contain"
+                />
+              }
+            </div>
+          } @else {
+            <!-- Normal Post Image -->
+            @if (post.image) {
+              <div class="group relative mt-4 overflow-hidden rounded-2xl bg-slate-100">
+                <img
+                  [src]="post.image"
+                  [alt]="post.user.name + ' post image'"
+                  class="max-h-[600px] min-h-[220px] w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                />
+              </div>
+            }
+          }
+
+          <!-- Reactions Summary -->
+          <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <div class="flex -space-x-1.5">
+                <span
+                  class="flex h-5 w-5 items-center justify-center rounded-full border-2 border-white bg-blue-500 text-[9px] text-white"
+                >
+                  <i class="fa-solid fa-thumbs-up"></i>
+                </span>
+
+                <span
+                  class="flex h-5 w-5 items-center justify-center rounded-full border-2 border-white bg-rose-500 text-[9px] text-white"
+                >
+                  <i class="fa-solid fa-heart"></i>
+                </span>
+
+                <span
+                  class="flex h-5 w-5 items-center justify-center rounded-full border-2 border-white bg-amber-500 text-[9px] text-white"
+                >
+                  <i class="fa-solid fa-face-laugh"></i>
+                </span>
+              </div>
+
+              <span class="text-[11px] font-medium text-slate-500">
+                {{ post.likesCount }} Reactions
+              </span>
+            </div>
+
+            <div class="flex items-center gap-2 text-[11px] text-slate-400">
+              <span>{{ post.commentsCount }} Comments</span>
+              <span class="text-slate-300">·</span>
+              <span>{{ post.sharesCount }} Shares</span>
+            </div>
+          </div>
+
+          <!-- Divider -->
+          <div class="my-3 border-t border-slate-100"></div>
+
+          <!-- Post Actions -->
+          <div class="grid grid-cols-3 gap-1">
+            <!-- Like -->
+            <button
+              type="button"
+              (click)="likeUnlike(post._id)"
+              [class.!text-blue-600]="post.likes.includes(userData()._id)"
+              [class.!bg-blue-50]="post.likes.includes(userData()._id)"
+              class="cursor-pointer group flex items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-bold text-slate-500 transition-all duration-200 hover:bg-blue-50 hover:text-blue-600 active:scale-95"
+            >
+              <i
+                class="fa-thumbs-up text-base transition-transform duration-200 group-hover:scale-110"
+                [class.fa-solid]="post.likes.includes(userData()._id)"
+                [class.fa-regular]="!post.likes.includes(userData()._id)"
+              ></i>
+
+              {{ post.likes.includes(userData()._id) ? 'Liked' : 'Like' }}
+            </button>
+
+            <!-- Comment -->
+            <button
+              #commentsbtn
+              type="button"
+              class="cursor-pointer flex items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-bold text-slate-500 transition-all duration-200 hover:bg-blue-50 hover:text-blue-600"
+            >
+              <i class="fa-regular fa-comment text-base"></i>
+              Comment
+            </button>
+
+            <!-- Share -->
+            <button
+              type="button"
+              (click)="openShareModal(post)"
+              class="cursor-pointer flex items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-bold text-slate-500 transition-all duration-200 hover:bg-blue-50 hover:text-blue-600 active:scale-95"
+            >
+              <i class="fa-solid fa-share text-base"></i>
+              Share
+            </button>
+          </div>
+
+          <!-- Top Comment -->
+          @if (post.topComment) {
+            <section class="mt-4 border-t border-slate-100 pt-4">
+              <!-- Section Header -->
+              <div class="mb-3 flex items-center justify-between">
+                <h3 class="text-xs font-extrabold text-slate-800">Featured Comment</h3>
+
+                <span class="rounded-full bg-blue-50 px-2 py-1 text-[9px] font-bold text-blue-600">
+                  Top Comment
+                </span>
+              </div>
+
+              <!-- Comment -->
+              <div class="flex items-start gap-3">
+                <!-- Avatar -->
+                <img
+                  [src]="post.topComment.commentCreator.photo"
+                  [alt]="post.topComment.commentCreator.name"
+                  class="h-10 w-10 shrink-0 rounded-full border-2 border-white object-cover shadow-sm transition duration-300 hover:scale-110"
+                />
+
+                <div class="min-w-0 flex-1">
+                  <!-- Comment Card -->
+                  <div
+                    class="rounded-2xl rounded-tl-sm bg-slate-50 px-4 py-3 transition-colors duration-300 hover:bg-slate-100/80"
+                  >
+                    <!-- Comment Header -->
+                    <div class="flex items-center justify-between gap-2">
+                      <div class="min-w-0">
+                        <h4 class="truncate text-[13px] font-extrabold text-slate-900">
+                          {{ post.topComment.commentCreator.name }}
+                        </h4>
+
+                        <p class="mt-0.5 text-[10px] text-slate-400">
+                          {{ post.topComment.commentCreator.username }}
+                        </p>
+                      </div>
+
+                      <!-- Comment Menu -->
+                      @if (post.topComment.commentCreator._id === userData()._id) {
+                        <div class="relative shrink-0">
+                          <button
+                            type="button"
+                            (click)="
+                              showTopCommentMenu.set(
+                                showTopCommentMenu() === post._id ? null : post._id
+                              )
+                            "
+                            class="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition hover:bg-white hover:text-slate-700"
+                          >
+                            <i class="fa-solid fa-ellipsis"></i>
+                          </button>
+
+                          @if (showTopCommentMenu() === post._id) {
+                            <div
+                              class="absolute right-0 top-9 z-50 w-44 rounded-xl border border-slate-100 bg-white p-1.5 shadow-xl"
+                            >
+                              <!-- Edit -->
+                              <button
+                                type="button"
+                                (click)="startEditTopComment(post)"
+                                class="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-slate-700 transition hover:bg-blue-50 hover:text-blue-600"
+                              >
+                                <i class="fa-regular fa-pen-to-square"></i>
+                                Edit comment
+                              </button>
+
+                              <!-- Delete -->
+                              <button
+                                type="button"
+                                (click)="deleteTopComment(post._id, post.topComment._id)"
+                                class="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-red-500 transition hover:bg-red-50"
+                              >
+                                <i class="fa-regular fa-trash-can"></i>
+                                Delete comment
+                              </button>
+                            </div>
+                          }
+                        </div>
+                      }
+                    </div>
+
+                    <!-- Edit Mode -->
+                    @if (editingTopCommentId() === post._id) {
+                      <form (submit)="submitEditTopComment($event, post)" class="mt-3 space-y-3">
+                        <!-- Edit Text -->
+                        <textarea
+                          [formControl]="editTopCommentInput"
+                          rows="3"
+                          placeholder="Edit your comment..."
+                          class="w-full resize-none rounded-xl border border-blue-200 bg-white p-3 text-sm text-slate-700 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-50"
+                        ></textarea>
+
+                        <!-- Image Preview -->
+                        @if (editTopCommentImagePreview()) {
+                          <div
+                            class="group relative overflow-hidden rounded-xl border border-slate-200 bg-slate-50"
+                          >
+                            <img
+                              [src]="editTopCommentImagePreview()"
+                              alt="Top comment image preview"
+                              class="max-h-[300px] w-full object-contain"
+                            />
+
+                            <button
+                              type="button"
+                              (click)="restoreTopCommentImage(post)"
+                              class="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-xl bg-white text-slate-600 shadow-md transition hover:bg-blue-50 hover:text-blue-600"
+                              title="Restore original image"
+                            >
+                              <i class="fa-solid fa-rotate-left"></i>
+                            </button>
+                          </div>
+                        }
+
+                        <!-- Change Image -->
+                        <label
+                          class="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-blue-200 bg-blue-50/50 px-4 py-3 text-xs font-bold text-blue-600 transition hover:bg-blue-50"
+                        >
+                          <i class="fa-regular fa-image text-base"></i>
+                          Change Comment Image
+
+                          <input
+                            type="file"
+                            accept="image/*"
+                            hidden
+                            (change)="selectEditTopCommentImage($event)"
+                          />
+                        </label>
+
+                        <!-- Actions -->
+                        <div class="flex justify-end gap-2">
+                          <button
+                            type="button"
+                            (click)="cancelEditTopComment()"
+                            [disabled]="isUpdatingTopComment()"
+                            class="rounded-lg border border-slate-200 px-4 py-2 text-xs font-bold text-slate-600 transition hover:bg-slate-100 disabled:opacity-50"
+                          >
+                            Cancel
+                          </button>
+
+                          <button
+                            type="submit"
+                            [disabled]="isUpdatingTopComment()"
+                            class="flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-xs font-bold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+                          >
+                            @if (isUpdatingTopComment()) {
+                              <i class="fa-solid fa-spinner animate-spin"></i>
+                              Saving...
+                            } @else {
+                              <i class="fa-solid fa-check"></i>
+                              Save Changes
+                            }
+                          </button>
+                        </div>
+                      </form>
+                    } @else {
+                      <!-- Comment Content -->
+                      <p class="mt-2 break-words text-[13px] leading-6 text-slate-700">
+                        {{ post.topComment.content }}
+                      </p>
+
+                      <!-- Comment Image -->
+                      @if (post.topComment.image) {
+                        <div class="mt-3 overflow-hidden rounded-xl border border-slate-200">
+                          <img
+                            [src]="post.topComment.image"
+                            alt="Top comment image"
+                            class="max-h-[400px] w-full bg-slate-100 object-contain"
+                            loading="lazy"
+                          />
+                        </div>
+                      }
+                    }
+                  </div>
+
+                  <!-- Comment Actions -->
+                  <div class="mt-2 flex flex-wrap items-center gap-4 px-2">
+                    <span
+                      class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400"
+                    >
+                      <i class="fa-regular fa-clock"></i>
+                      {{ post.topComment.createdAt | timeAgo: currentTime() }}
+                    </span>
+
+                    <button
+                      type="button"
+                      (click)="likeUnlikeTopComment(post._id, post.topComment._id)"
+                      [ngClass]="{
+                        'text-blue-600': post.topComment.likes.includes(userData()._id),
+                        'text-slate-500': !post.topComment.likes.includes(userData()._id),
+                      }"
+                      class="cursor-pointer text-[11px] font-bold transition hover:text-blue-600"
+                    >
+                      <i class="fa-solid fa-thumbs-up mr-1"></i>
+                      Like ({{ post.topComment.likes.length }})
+                    </button>
+
+                    <button
+                      type="button"
+                      (click)="commentsComponent.startReply(post.topComment._id)"
+                      class="cursor-pointer text-[11px] font-bold text-slate-500 transition hover:text-blue-600"
+                    >
+                      Reply
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </section>
+          }
+
+          <!-- Comments Component -->
+          <app-comments
+            #commentsComponent
+            [postId]="post._id"
+            [topCommentId]="post.topComment ? post.topComment._id : ''"
+            [topComment]="post.topComment"
+          ></app-comments>
+        </div>
+      </article>
+    }
+
+    <!-- Edit Post Modal -->
+    @if (showEditModal()) {
+      <div
+        class="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/50 px-3 py-6 backdrop-blur-sm"
+        (click)="closeEditModal()"
+      >
+        <div
+          class="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl bg-white shadow-2xl"
+          (click)="$event.stopPropagation()"
+        >
+          <!-- Modal Header -->
+          <div class="flex items-center justify-between border-b border-slate-100 px-5 py-4">
+            <div>
+              <h2 class="text-lg font-extrabold text-slate-900">Edit Post</h2>
+              <p class="mt-1 text-xs text-slate-400">Make changes to your post</p>
+            </div>
+
+            <button
+              type="button"
+              (click)="closeEditModal()"
+              [disabled]="isUpdatingPost()"
+              class="flex h-9 w-9 items-center justify-center rounded-full text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 disabled:opacity-50"
+            >
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+
+          <!-- Modal Form -->
+          <form (submit)="submitEditPost($event)" class="space-y-5 p-5">
+            <!-- Post Text -->
+            <div>
+              <label class="mb-2 block text-sm font-bold text-slate-700">
+                What's on your mind?
+              </label>
+
+              <textarea
+                [formControl]="editBodyInput"
+                rows="5"
+                placeholder="Write something..."
+                class="w-full resize-none rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700 outline-none transition focus:border-blue-400 focus:bg-white focus:ring-4 focus:ring-blue-50"
+              ></textarea>
+            </div>
+
+            <!-- Privacy -->
+            <div>
+              <label class="mb-2 block text-sm font-bold text-slate-700"> Post Privacy </label>
+
+              <select
+                [formControl]="editPrivacyInput"
+                class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-slate-700 outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-50"
+              >
+                <option value="public">Public</option>
+                <option value="following">Following</option>
+                <option value="only_me">Only Me</option>
+              </select>
+            </div>
+
+            <!-- Image Preview -->
+            @if (editImagePreview()) {
+              <div class="relative overflow-hidden rounded-xl border border-slate-200">
+                <img
+                  [src]="editImagePreview()"
+                  alt="Post image preview"
+                  class="max-h-72 w-full bg-slate-50 object-contain"
+                />
+
+                <button
+                  type="button"
+                  (click)="removeEditImage()"
+                  class="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white text-red-500 shadow-md transition hover:bg-red-50"
+                  title="Restore original image"
+                >
+                  <i class="fa-solid fa-rotate-left"></i>
+                </button>
+              </div>
+            }
+
+            <!-- Image Upload -->
+            <div>
+              <input
+                #editFileInput
+                type="file"
+                accept="image/*"
+                hidden
+                (change)="selectEditImg($event)"
+              />
+
+              <button
+                type="button"
+                (click)="editFileInput.click()"
+                class="flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-blue-200 bg-blue-50/50 px-4 py-4 text-sm font-bold text-blue-600 transition hover:bg-blue-50"
+              >
+                <i class="fa-regular fa-image text-lg"></i>
+                Change Post Image
+              </button>
+            </div>
+
+            <!-- Actions -->
+            <div class="flex justify-end gap-3 border-t border-slate-100 pt-4">
+              <button
+                type="button"
+                (click)="closeEditModal()"
+                [disabled]="isUpdatingPost()"
+                class="rounded-xl border border-slate-200 px-5 py-2.5 text-sm font-bold text-slate-600 transition hover:bg-slate-50 disabled:opacity-50"
+              >
+                Cancel
+              </button>
+
+              <button
+                type="submit"
+                [disabled]="isUpdatingPost()"
+                class="flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                @if (isUpdatingPost()) {
+                  <i class="fa-solid fa-spinner animate-spin"></i>
+                  Saving...
+                } @else {
+                  <i class="fa-solid fa-check"></i>
+                  Save Changes
+                }
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    }
+
+    <!-- Share Post Modal -->
+    @if (showShareModal() && sharingPost()) {
+      <div
+        class="fixed inset-0 z-[110] flex items-center justify-center bg-slate-950/60 px-3 py-6 backdrop-blur-sm"
+        (click)="closeShareModal()"
+      >
+        <div
+          class="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-3xl bg-white shadow-2xl"
+          (click)="$event.stopPropagation()"
+        >
+          <!-- Modal Header -->
+          <div class="flex items-center justify-between border-b border-slate-100 px-5 py-4">
+            <div>
+              <h2 class="text-lg font-extrabold text-slate-900">Share Post</h2>
+
+              <p class="mt-1 text-xs text-slate-400">Share this post with your community</p>
+            </div>
+
+            <button
+              type="button"
+              (click)="closeShareModal()"
+              [disabled]="isSharingPost()"
+              class="flex h-9 w-9 items-center justify-center rounded-full text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 disabled:opacity-50"
+            >
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+
+          <!-- Share Form -->
+          <form (submit)="submitSharePost($event)" class="space-y-4 p-5">
+            <!-- Current User -->
+            <div class="flex items-center gap-3">
+              <img
+                [src]="userData().photo"
+                [alt]="userData().name"
+                class="h-11 w-11 rounded-full border border-slate-200 object-cover"
+              />
+
+              <div>
+                <p class="text-sm font-extrabold text-slate-900">
+                  {{ userData().name }}
+                </p>
+
+                <p class="text-xs text-slate-400">Sharing publicly</p>
+              </div>
+            </div>
+
+            <!-- Share Text -->
+            <textarea
+              [formControl]="shareBodyInput"
+              rows="4"
+              placeholder="Say something about this post..."
+              class="w-full resize-none rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-blue-400 focus:bg-white focus:ring-4 focus:ring-blue-50"
+            ></textarea>
+
+            <!-- Original Post Preview -->
+            <div class="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50">
+              <!-- Original User -->
+              <div class="flex items-center gap-3 border-b border-slate-200 bg-white px-4 py-3">
+                <img
+                  [src]="sharingPost()!.user.photo"
+                  [alt]="sharingPost()!.user.name"
+                  class="h-9 w-9 rounded-full object-cover"
+                />
+
+                <div class="min-w-0">
+                  <p class="truncate text-sm font-bold text-slate-900">
+                    {{ sharingPost()!.user.name }}
+                  </p>
+
+                  <p class="text-xs text-slate-400">
+                    {{ sharingPost()!.user.username }}
+                  </p>
+                </div>
+              </div>
+
+              <!-- Original Content -->
+              @if (sharingPost()!.body) {
+                <p
+                  class="whitespace-pre-line break-words px-4 py-3 text-sm leading-6 text-slate-700"
+                >
+                  {{ sharingPost()!.body }}
+                </p>
+              }
+
+              <!-- Original Image -->
+              @if (sharingPost()!.image) {
+                <img
+                  [src]="sharingPost()!.image"
+                  alt="Original post preview"
+                  class="max-h-[300px] w-full bg-slate-100 object-contain"
+                />
+              }
+
+              <!-- If the selected post is already a shared post -->
+              @if (sharingPost()!.isShare && sharingPost()!.sharedPost) {
+                <div class="border-t border-slate-200 bg-white p-3">
+                  <div class="flex items-center gap-2">
+                    <img
+                      [src]="sharingPost()!.sharedPost!.user.photo"
+                      [alt]="sharingPost()!.sharedPost!.user.name"
+                      class="h-8 w-8 rounded-full object-cover"
+                    />
+
+                    <div class="min-w-0">
+                      <p class="truncate text-xs font-bold text-slate-800">
+                        {{ sharingPost()!.sharedPost!.user.name }}
+                      </p>
+                      <p class="text-[10px] text-slate-400">Original Post</p>
+                    </div>
+                  </div>
+
+                  @if (sharingPost()!.sharedPost!.body) {
+                    <p
+                      class="mt-2 whitespace-pre-line break-words text-xs leading-6 text-slate-600"
+                    >
+                      {{ sharingPost()!.sharedPost!.body }}
+                    </p>
+                  }
+
+                  @if (sharingPost()!.sharedPost!.image) {
+                    <img
+                      [src]="sharingPost()!.sharedPost!.image"
+                      alt="Shared original image"
+                      class="mt-2 max-h-[200px] w-full rounded-xl object-contain"
+                    />
+                  }
+                </div>
+              }
+            </div>
+
+            <!-- Modal Actions -->
+            <div class="flex justify-end gap-3 border-t border-slate-100 pt-4">
+              <button
+                type="button"
+                (click)="closeShareModal()"
+                [disabled]="isSharingPost()"
+                class="cursor-pointer rounded-xl border border-slate-200 px-5 py-2.5 text-sm font-bold text-slate-600 transition hover:bg-slate-50 disabled:opacity-50"
+              >
+                Cancel
+              </button>
+
+              <button
+                type="submit"
+                [disabled]="isSharingPost()"
+                class="cursor-pointer flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                @if (isSharingPost()) {
+                  <i class="fa-solid fa-spinner animate-spin"></i>
+                  Sharing...
+                } @else {
+                  <i class="fa-solid fa-share"></i>
+                  Share Now
+                }
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    }
+  </div>
+</main>

@@ -1,0 +1,121 @@
+
+<div class="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#f5f8ff] px-4 py-12">
+
+  <!-- Background Decorations -->
+  <div class="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full bg-blue-200/40 blur-3xl"></div>
+  <div class="pointer-events-none absolute -bottom-40 -right-32 h-[500px] w-[500px] rounded-full bg-sky-200/40 blur-3xl"></div>
+
+  <div class="pointer-events-none absolute left-[12%] top-[20%] hidden h-3 w-3 rounded-full bg-blue-400 sm:block"></div>
+  <div class="pointer-events-none absolute right-[15%] top-[25%] hidden h-5 w-5 rounded-full border-2 border-blue-300 sm:block"></div>
+  <div class="pointer-events-none absolute bottom-[20%] left-[20%] hidden h-5 w-5 rotate-45 border-2 border-blue-200 sm:block"></div>
+
+  <!-- Main Content -->
+  <main class="relative z-10 w-full max-w-3xl text-center">
+
+    <!-- Logo -->
+    <div class="mb-8 flex items-center justify-center">
+      <div class="flex items-center gap-2">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-white shadow-lg shadow-blue-200">
+          <span class="text-xl font-black">@</span>
+        </div>
+        <span class="text-2xl font-black tracking-tight text-slate-900">
+          J<span class="text-blue-600">@</span>CODE
+        </span>
+      </div>
+    </div>
+
+    <!-- Illustration -->
+    <div class="relative mx-auto mb-5 flex h-56 w-64 items-center justify-center sm:h-72 sm:w-80">
+
+      <!-- Glow -->
+      <div class="absolute inset-8 rounded-full bg-blue-200/50 blur-3xl"></div>
+
+      <!-- 404 Number -->
+      <div class="relative z-10 flex items-center gap-1 text-[100px] font-black leading-none tracking-tighter text-transparent sm:text-[150px]"
+        style="-webkit-text-stroke: 2px #2563eb;">
+
+        <span class="drop-shadow-sm">4</span>
+
+        <span class="relative flex h-24 w-24 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-blue-700 text-white shadow-2xl shadow-blue-300 sm:h-36 sm:w-36">
+          <i class="fa-solid fa-compass text-5xl sm:text-7xl"></i>
+        </span>
+
+        <span>4</span>
+      </div>
+
+      <!-- Floating Stars -->
+      <div class="absolute left-4 top-8 flex h-10 w-10 items-center justify-center rounded-xl bg-white text-blue-500 shadow-lg shadow-blue-100">
+        <i class="fa-solid fa-star"></i>
+      </div>
+
+      <div class="absolute right-5 top-12 flex h-9 w-9 items-center justify-center rounded-full bg-blue-600 text-white shadow-lg shadow-blue-200">
+        <i class="fa-solid fa-question text-sm"></i>
+      </div>
+
+      <div class="absolute bottom-8 left-8 text-2xl text-blue-400">
+        <i class="fa-solid fa-sparkles"></i>
+      </div>
+
+      <div class="absolute bottom-10 right-10 h-3 w-3 rounded-full bg-sky-400"></div>
+
+      <!-- Dashed Orbit -->
+      <div class="absolute inset-2 rounded-full border border-dashed border-blue-200/80"></div>
+    </div>
+
+    <!-- Text Content -->
+    <div class="mx-auto max-w-xl">
+
+      <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white/80 px-4 py-2 shadow-sm">
+        <span class="h-2 w-2 animate-pulse rounded-full bg-blue-500"></span>
+        <span class="text-xs font-bold uppercase tracking-widest text-blue-600">
+          Error 404 · Page Not Found
+        </span>
+      </div>
+
+      <h1 class="text-3xl font-black leading-tight tracking-tight text-slate-900 sm:text-5xl">
+        Oops! You seem to be
+        <span class="mt-1 block bg-gradient-to-r from-blue-600 to-sky-400 bg-clip-text text-transparent">
+          Lost in Space.
+        </span>
+      </h1>
+
+      <p class="mx-auto mt-5 max-w-md text-sm leading-7 text-slate-500 sm:text-base">
+        Looks like this page took a little vacation!
+        The link might be broken, or the page may have
+        moved to another corner of J@CODE.
+      </p>
+
+      <!-- Buttons -->
+      <div class="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+
+        <button
+          type="button"
+          class="group flex w-full items-center justify-center gap-3 rounded-2xl bg-blue-600 px-8 py-4 text-sm font-bold text-white shadow-xl shadow-blue-200 transition duration-300 hover:-translate-y-1 hover:bg-blue-700 hover:shadow-2xl hover:shadow-blue-200 sm:w-auto"
+        >
+          <i class="fa-solid fa-house transition duration-300 group-hover:scale-110"></i>
+          Back to Home
+          <i class="fa-solid fa-arrow-right text-xs transition duration-300 group-hover:translate-x-1"></i>
+        </button>
+
+        <button
+          type="button"
+          class="flex w-full items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white px-8 py-4 text-sm font-bold text-slate-600 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-blue-200 hover:bg-blue-50 hover:text-blue-600 sm:w-auto"
+        >
+          <i class="fa-solid fa-arrow-left"></i>
+          Go Back
+        </button>
+
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="mt-16 border-t border-blue-100/80 pt-6">
+      <p class="text-xs font-medium text-slate-400">
+        Made with
+        <i class="fa-solid fa-heart mx-1 text-blue-500"></i>
+        by J@CODE Team
+      </p>
+    </div>
+
+  </main>
+</div>

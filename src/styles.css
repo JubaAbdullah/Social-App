@@ -1,3 +1,1495 @@
-/* You can add global styles to this file, and also import other style files */
 
 @import 'tailwindcss';
+@import 'flowbite/src/themes/default';
+@plugin "flowbite/plugin";
+@source "../node_modules/flowbite";
+
+/* Enable class-based dark mode */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-main-color: #00298d;
+  --color-light-grey: #f0f2f5;
+  --color-border-blue: #c9d5ff;
+  --color-bg-blue: #f2f6ff;
+}
+
+/* =========================================
+   LIGHT THEME
+   Keep the original appearance unchanged
+========================================= */
+
+:root {
+  color-scheme: light;
+
+  --app-bg: #f0f2f5;
+  --app-surface: #ffffff;
+  --app-surface-secondary: #f8fafc;
+  --app-text: #0f172a;
+  --app-text-secondary: #64748b;
+  --app-border: #e2e8f0;
+}
+
+/* =========================================
+   DARK THEME VARIABLES
+========================================= */
+
+html.dark {
+  color-scheme: dark;
+
+  --color-light-grey: #0b1120;
+  --color-bg-blue: #172d4b;
+  --color-border-blue: #263f60;
+
+  --app-bg: #0b1120;
+  --app-surface: #111c30;
+  --app-surface-secondary: #17243a;
+  --app-text: #f1f5f9;
+  --app-text-secondary: #94a3b8;
+  --app-border: #26364d;
+
+  --dark-hover: #26364d;
+}
+
+/* =========================================
+   GLOBAL
+========================================= */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Cairo', sans-serif;
+  background-color: var(--app-bg);
+  color: var(--app-text);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* =========================================
+   DARK MODE - MAIN BACKGROUNDS
+========================================= */
+
+/* White surfaces */
+html.dark .bg-white,
+html.dark [class~="bg-white/90"],
+html.dark [class~="bg-white/80"],
+html.dark [class~="bg-white/70"] {
+  background-color: var(--app-surface);
+}
+
+/* Slate backgrounds */
+html.dark [class~="bg-slate-50"],
+html.dark [class~="bg-slate-50/70"],
+html.dark [class~="bg-slate-50/80"] {
+  background-color: var(--app-surface-secondary);
+}
+
+html.dark [class~="bg-slate-100"],
+html.dark [class~="bg-slate-200"] {
+  background-color: #1e293b;
+}
+
+html.dark [class~="bg-slate-300"] {
+  background-color: #334155;
+}
+
+/* Gray backgrounds */
+html.dark [class~="bg-gray-50"],
+html.dark [class~="bg-gray-100"] {
+  background-color: var(--app-surface-secondary);
+}
+
+html.dark [class~="bg-gray-200"],
+html.dark [class~="bg-gray-300"] {
+  background-color: #1e293b;
+}
+
+/* Zinc backgrounds */
+html.dark [class~="bg-zinc-50"],
+html.dark [class~="bg-zinc-100"] {
+  background-color: var(--app-surface-secondary);
+}
+
+html.dark [class~="bg-zinc-200"],
+html.dark [class~="bg-zinc-300"] {
+  background-color: #1e293b;
+}
+
+/* Neutral backgrounds */
+html.dark [class~="bg-neutral-50"],
+html.dark [class~="bg-neutral-100"] {
+  background-color: var(--app-surface-secondary);
+}
+
+html.dark [class~="bg-neutral-200"],
+html.dark [class~="bg-neutral-300"] {
+  background-color: #1e293b;
+}
+
+/* =========================================
+   DARK MODE - COLORED BACKGROUNDS
+========================================= */
+
+/* Blue */
+html.dark [class~="bg-blue-50"],
+html.dark [class~="bg-blue-50/40"],
+html.dark [class~="bg-blue-50/50"] {
+  background-color: #172d4b;
+}
+
+html.dark [class~="bg-blue-100"],
+html.dark [class~="bg-blue-200"] {
+  background-color: #203d63;
+}
+
+/* Indigo */
+html.dark [class~="bg-indigo-50"],
+html.dark [class~="bg-indigo-100"] {
+  background-color: #252b50;
+}
+
+/* Emerald */
+html.dark [class~="bg-emerald-50"],
+html.dark [class~="bg-emerald-100"] {
+  background-color: #12352f;
+}
+
+html.dark [class~="bg-emerald-200"] {
+  background-color: #1b493d;
+}
+
+/* Violet */
+html.dark [class~="bg-violet-50"],
+html.dark [class~="bg-violet-100"] {
+  background-color: #30264d;
+}
+
+html.dark [class~="bg-violet-200"] {
+  background-color: #403260;
+}
+
+/* Amber */
+html.dark [class~="bg-amber-50"],
+html.dark [class~="bg-amber-100"] {
+  background-color: #3a3020;
+}
+
+/* Red */
+html.dark [class~="bg-red-50"],
+html.dark [class~="bg-red-100"] {
+  background-color: #49252d;
+}
+
+/* Pink */
+html.dark [class~="bg-pink-50"],
+html.dark [class~="bg-pink-100"] {
+  background-color: #49283e;
+}
+
+/* Orange */
+html.dark [class~="bg-orange-50"],
+html.dark [class~="bg-orange-100"] {
+  background-color: #493020;
+}
+
+/* Cyan */
+html.dark [class~="bg-cyan-50"],
+html.dark [class~="bg-cyan-100"] {
+  background-color: #1c3d4b;
+}
+
+/* =========================================
+   DARK MODE - TEXT COLORS
+========================================= */
+
+html.dark [class~="text-slate-900"],
+html.dark [class~="text-slate-800"],
+html.dark [class~="text-gray-900"],
+html.dark [class~="text-gray-800"],
+html.dark [class~="text-zinc-900"],
+html.dark [class~="text-zinc-800"] {
+  color: #f1f5f9;
+}
+
+html.dark [class~="text-slate-700"],
+html.dark [class~="text-gray-700"],
+html.dark [class~="text-zinc-700"] {
+  color: #e2e8f0;
+}
+
+html.dark [class~="text-slate-600"],
+html.dark [class~="text-gray-600"],
+html.dark [class~="text-zinc-600"] {
+  color: #cbd5e1;
+}
+
+html.dark [class~="text-slate-500"],
+html.dark [class~="text-gray-500"],
+html.dark [class~="text-zinc-500"] {
+  color: #a8b5c7;
+}
+
+html.dark [class~="text-slate-400"],
+html.dark [class~="text-gray-400"],
+html.dark [class~="text-zinc-400"] {
+  color: #94a3b8;
+}
+
+/* =========================================
+   DARK MODE - BORDERS
+========================================= */
+
+html.dark [class~="border-slate-100"],
+html.dark [class~="border-slate-200"],
+html.dark [class~="border-slate-200/70"],
+html.dark [class~="border-slate-200/80"],
+html.dark [class~="border-slate-300"],
+html.dark [class~="border-gray-100"],
+html.dark [class~="border-gray-200"],
+html.dark [class~="border-gray-300"],
+html.dark [class~="border-zinc-100"],
+html.dark [class~="border-zinc-200"],
+html.dark [class~="border-neutral-100"],
+html.dark [class~="border-neutral-200"] {
+  border-color: var(--app-border);
+}
+
+html.dark [class~="border-blue-100"],
+html.dark [class~="border-blue-200"] {
+  border-color: #29466b;
+}
+
+html.dark [class~="border-blue-300"] {
+  border-color: #315b91;
+}
+
+/* Avatar and story borders */
+html.dark [class~="border-white"] {
+  border-color: var(--app-surface);
+}
+
+/* =========================================
+   DARK MODE - HOVER STATES
+========================================= */
+
+html.dark [class~="hover:bg-slate-50"]:hover,
+html.dark [class~="hover:bg-slate-100"]:hover,
+html.dark [class~="hover:bg-gray-50"]:hover,
+html.dark [class~="hover:bg-gray-100"]:hover,
+html.dark [class~="hover:bg-zinc-50"]:hover {
+  background-color: #26364d;
+}
+
+html.dark [class~="hover:bg-blue-50"]:hover {
+  background-color: #203d63;
+}
+
+html.dark [class~="hover:bg-emerald-50"]:hover {
+  background-color: #1b493d;
+}
+
+html.dark [class~="hover:bg-violet-50"]:hover {
+  background-color: #403260;
+}
+
+html.dark [class~="hover:bg-red-50"]:hover {
+  background-color: #49252d;
+}
+
+/* =========================================
+   DARK MODE - INPUTS
+========================================= */
+
+html.dark input:not([type="file"]):not([type="checkbox"]):not([type="radio"]),
+html.dark textarea,
+html.dark select,
+html.dark .input-field {
+  color: #f1f5f9;
+  background-color: var(--app-surface-secondary);
+  border-color: #334155;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #94a3b8;
+}
+
+html.dark input:focus,
+html.dark textarea:focus,
+html.dark select:focus {
+  background-color: var(--app-surface);
+  border-color: #3b82f6;
+}
+
+html.dark option {
+  background-color: var(--app-surface-secondary);
+  color: #f1f5f9;
+}
+
+/* =========================================
+   DARK MODE - CUSTOM COMPONENTS
+========================================= */
+
+@layer components {
+  .tab-btn {
+    @apply text-center cursor-pointer rounded-xl py-2 text-sm font-extrabold transition text-slate-600 hover:text-slate-800;
+  }
+
+  .active-tab {
+    @apply bg-white text-main-color shadow-sm hover:text-main-color;
+  }
+
+  .input-field {
+    @apply block w-full ps-11 pe-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-sm text-slate-800 placeholder-slate-400 transition focus:bg-white focus:outline-none focus:ring-0 focus:border-main-color;
+  }
+}
+
+html.dark .active-tab {
+  background-color: #203d63;
+  color: #93c5fd;
+}
+
+html.dark .tab-btn {
+  color: #cbd5e1;
+}
+
+/* =========================================
+   DARK MODE - DIVIDERS
+========================================= */
+
+html.dark [class~="divide-slate-100"] > :not(:last-child),
+html.dark [class~="divide-slate-200"] > :not(:last-child) {
+  border-color: var(--app-border);
+}
+
+html.dark hr {
+  border-color: var(--app-border);
+}
+
+/* =========================================
+   DARK MODE - DISABLED ELEMENTS
+========================================= */
+
+html.dark [class~="disabled:bg-slate-300"]:disabled {
+  background-color: #334155;
+  color: #94a3b8;
+}
+
+/* =========================================
+   DARK MODE - SHADOWS
+========================================= */
+
+html.dark [class~="shadow-sm"],
+html.dark [class~="shadow-md"],
+html.dark [class~="shadow-lg"],
+html.dark [class~="shadow-xl"] {
+  --tw-shadow-color: rgb(0 0 0 / 25%);
+}
+
+/* =========================================
+   TRANSITIONS
+========================================= */
+
+html.dark body,
+html.dark main,
+html.dark section,
+html.dark article,
+html.dark form,
+html.dark textarea,
+html.dark select,
+html.dark input {
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease;
+}
+
+/* =========================================
+   J@CODE - COMMENTS DARK THEME
+   Scoped only to Comments Component
+========================================= */
+
+html.dark .comments-theme {
+  background-color: #111c30;
+  color: #f1f5f9;
+}
+
+/* Main comment backgrounds */
+html.dark .comments-theme [class~="bg-white"] {
+  background-color: #111c30;
+}
+
+/* Slate backgrounds with opacity variants */
+html.dark .comments-theme [class*="bg-slate-50"] {
+  background-color: #17243a;
+}
+
+html.dark .comments-theme [class~="bg-slate-100"],
+html.dark .comments-theme [class~="bg-slate-200"] {
+  background-color: #1e293b;
+}
+
+/* Blue tinted backgrounds */
+html.dark .comments-theme [class~="bg-blue-50"],
+html.dark .comments-theme [class~="bg-blue-50/50"] {
+  background-color: #172d4b;
+}
+
+/* Comment bubble hover */
+html.dark .comments-theme [class~="hover:bg-blue-50/30"]:hover {
+  background-color: #1a2c46;
+}
+
+/* Borders */
+html.dark .comments-theme [class*="border-slate-100"],
+html.dark .comments-theme [class*="border-slate-200"] {
+  border-color: #26364d;
+}
+
+html.dark .comments-theme [class*="border-blue-100"],
+html.dark .comments-theme [class*="border-blue-200"] {
+  border-color: #29466b;
+}
+
+/* Text */
+html.dark .comments-theme [class~="text-slate-900"],
+html.dark .comments-theme [class~="text-slate-800"] {
+  color: #f1f5f9;
+}
+
+html.dark .comments-theme [class~="text-slate-700"] {
+  color: #e2e8f0;
+}
+
+html.dark .comments-theme [class~="text-slate-600"],
+html.dark .comments-theme [class~="text-slate-500"] {
+  color: #cbd5e1;
+}
+
+html.dark .comments-theme [class~="text-slate-400"] {
+  color: #94a3b8;
+}
+
+/* Inputs */
+html.dark .comments-theme textarea {
+  background-color: transparent;
+  color: #f1f5f9;
+}
+
+html.dark .comments-theme textarea::placeholder {
+  color: #94a3b8;
+}
+
+/* Menus and image previews */
+html.dark .comments-theme [class~="shadow-xl"] {
+  --tw-shadow-color: rgb(0 0 0 / 30%);
+}
+
+html.dark .comments-theme [class~="hover:bg-white"]:hover {
+  background-color: #26364d;
+}
+
+/* Form container */
+html.dark .comments-theme form > div[class*="bg-slate-50"] {
+  background-color: #111c30;
+}
+/* =========================================
+   J@CODE - POST DETAILS DARK THEME
+========================================= */
+
+html.dark .post-details-theme {
+  color: #f1f5f9;
+}
+
+/* Main Cards & Modals */
+html.dark .post-details-theme [class~="bg-white"] {
+  background-color: #111c30;
+}
+
+/* Slate backgrounds */
+html.dark .post-details-theme [class*="bg-slate-50"] {
+  background-color: #17243a;
+}
+
+html.dark .post-details-theme [class*="bg-slate-100"],
+html.dark .post-details-theme [class*="bg-slate-200"] {
+  background-color: #1e293b;
+}
+
+/* Blue backgrounds */
+html.dark .post-details-theme [class*="bg-blue-50"] {
+  background-color: #172d4b;
+}
+
+/* Hover backgrounds */
+html.dark .post-details-theme [class*="hover:bg-slate-50"]:hover,
+html.dark .post-details-theme [class*="hover:bg-slate-100"]:hover {
+  background-color: #26364d;
+}
+
+html.dark .post-details-theme [class*="hover:bg-blue-50"]:hover {
+  background-color: #1e3a5f;
+}
+
+/* Borders */
+html.dark .post-details-theme [class*="border-slate-100"],
+html.dark .post-details-theme [class*="border-slate-200"] {
+  border-color: #26364d;
+}
+
+html.dark .post-details-theme [class*="border-blue-100"],
+html.dark .post-details-theme [class*="border-blue-200"] {
+  border-color: #29466b;
+}
+
+/* Text */
+html.dark .post-details-theme [class~="text-slate-900"],
+html.dark .post-details-theme [class~="text-slate-800"] {
+  color: #f1f5f9;
+}
+
+html.dark .post-details-theme [class~="text-slate-700"] {
+  color: #e2e8f0;
+}
+
+html.dark .post-details-theme [class~="text-slate-600"],
+html.dark .post-details-theme [class~="text-slate-500"] {
+  color: #cbd5e1;
+}
+
+html.dark .post-details-theme [class~="text-slate-400"] {
+  color: #94a3b8;
+}
+
+/* Form Inputs */
+html.dark .post-details-theme textarea,
+html.dark .post-details-theme select {
+  background-color: #17243a;
+  color: #f1f5f9;
+  border-color: #26364d;
+}
+
+html.dark .post-details-theme textarea::placeholder {
+  color: #94a3b8;
+}
+
+html.dark .post-details-theme select option {
+  background-color: #111c30;
+  color: #f1f5f9;
+}
+
+/* White hover */
+html.dark .post-details-theme [class~="hover:bg-white"]:hover {
+  background-color: #26364d;
+}
+
+/* Image backgrounds */
+html.dark .post-details-theme img[class*="bg-slate-"] {
+  background-color: #17243a;
+}
+
+/* Dividers */
+html.dark .post-details-theme [class*="border-t"],
+html.dark .post-details-theme [class*="border-b"] {
+  border-color: #26364d;
+}
+
+/* Shadows */
+html.dark .post-details-theme [class*="shadow-slate-"] {
+  --tw-shadow-color: rgb(0 0 0 / 30%);
+}
+
+/* Keep blue action buttons unchanged */
+html.dark .post-details-theme [class~="bg-blue-600"] {
+  background-color: #2563eb;
+}
+
+html.dark .post-details-theme [class~="hover:bg-blue-700"]:hover {
+  background-color: #1d4ed8;
+}
+
+/* Modal backdrop */
+html.dark .post-details-theme [class*="bg-slate-950"] {
+  background-color: rgb(2 6 23 / 75%);
+}
+
+/* Red actions */
+html.dark .post-details-theme [class*="hover:bg-red-50"]:hover {
+  background-color: #3b202b;
+}
+
+/* =========================================
+   J@CODE - PROFILE DARK MODE
+========================================= */
+
+html.dark .profile-theme {
+  background-color: #0b1120;
+  color: #f1f5f9;
+}
+
+/* Main Cards */
+html.dark .profile-theme [class~="bg-white"] {
+  background-color: #111c30;
+}
+
+/* Profile Information Gradient */
+html.dark .profile-theme [class*="from-[#F1F7FF]"] {
+  --tw-gradient-from: #111c30 var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(17 28 48 / 0%) var(--tw-gradient-to-position);
+}
+
+html.dark .profile-theme [class*="to-white"] {
+  --tw-gradient-to: #111c30 var(--tw-gradient-to-position);
+}
+
+/* Slate Backgrounds */
+html.dark .profile-theme [class*="bg-slate-50"] {
+  background-color: #17243a;
+}
+
+html.dark .profile-theme [class*="bg-slate-100"],
+html.dark .profile-theme [class*="bg-slate-200"] {
+  background-color: #1e293b;
+}
+
+/* Blue Backgrounds */
+html.dark .profile-theme [class*="bg-blue-50"] {
+  background-color: #172d4b;
+}
+
+html.dark .profile-theme [class*="bg-blue-100"] {
+  background-color: #1e3a5f;
+}
+
+/* Other Soft Backgrounds */
+html.dark .profile-theme [class*="bg-indigo-50"] {
+  background-color: #25264a;
+}
+
+html.dark .profile-theme [class*="bg-sky-50"] {
+  background-color: #15344a;
+}
+
+html.dark .profile-theme [class*="bg-emerald-50"] {
+  background-color: #12372f;
+}
+
+/* Text Colors */
+html.dark .profile-theme [class~="text-slate-900"],
+html.dark .profile-theme [class~="text-slate-800"] {
+  color: #f1f5f9;
+}
+
+html.dark .profile-theme [class~="text-slate-700"] {
+  color: #e2e8f0;
+}
+
+html.dark .profile-theme [class~="text-slate-600"],
+html.dark .profile-theme [class~="text-slate-500"] {
+  color: #cbd5e1;
+}
+
+html.dark .profile-theme [class~="text-slate-400"] {
+  color: #94a3b8;
+}
+
+/* Borders */
+html.dark .profile-theme [class*="border-slate-100"],
+html.dark .profile-theme [class*="border-slate-200"],
+html.dark .profile-theme [class*="divide-slate-200"] > * + * {
+  border-color: #26364d;
+}
+
+html.dark .profile-theme [class*="border-blue-200"],
+html.dark .profile-theme [class*="border-blue-300"] {
+  border-color: #29466b;
+}
+
+/* Dividers */
+html.dark .profile-theme [class*="via-slate-200"] {
+  --tw-gradient-via: #26364d var(--tw-gradient-via-position);
+}
+
+html.dark .profile-theme [class*="border-t"],
+html.dark .profile-theme [class*="border-b"] {
+  border-color: #26364d;
+}
+
+/* Hover Effects */
+html.dark .profile-theme [class*="hover:bg-slate-50"]:hover,
+html.dark .profile-theme [class*="hover:bg-slate-100"]:hover {
+  background-color: #26364d;
+}
+
+html.dark .profile-theme [class*="hover:bg-blue-50"]:hover {
+  background-color: #1e3a5f;
+}
+
+html.dark .profile-theme [class*="hover:bg-blue-100"]:hover {
+  background-color: #25466f;
+}
+
+html.dark .profile-theme [class*="hover:text-slate-700"]:hover {
+  color: #f1f5f9;
+}
+
+/* Blue Accent */
+html.dark .profile-theme [class~="text-blue-600"] {
+  color: #60a5fa;
+}
+
+html.dark .profile-theme [class~="text-blue-500"] {
+  color: #60a5fa;
+}
+
+/* Keep Primary Blue Buttons */
+html.dark .profile-theme [class~="bg-blue-600"] {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+html.dark .profile-theme [class*="hover:bg-blue-700"]:hover {
+  background-color: #1d4ed8;
+}
+
+/* Dropdown Menus */
+html.dark .profile-theme [class*="shadow-slate-900"] {
+  --tw-shadow-color: rgb(0 0 0 / 35%);
+}
+
+/* Forms */
+html.dark .profile-theme textarea,
+html.dark .profile-theme select {
+  background-color: #17243a;
+  color: #f1f5f9;
+  border-color: #26364d;
+}
+
+html.dark .profile-theme textarea::placeholder {
+  color: #94a3b8;
+}
+
+html.dark .profile-theme select option {
+  background-color: #111c30;
+  color: #f1f5f9;
+}
+
+/* Modal Backdrops */
+html.dark .profile-theme [class*="bg-slate-950"] {
+  background-color: rgb(2 6 23 / 80%);
+}
+
+/* Modal Inner Sections */
+html.dark .profile-theme [class*="bg-slate-50/70"] {
+  background-color: #17243a;
+}
+
+/* Post Cards Hover Shadow */
+html.dark .profile-theme [class*="hover:shadow-slate-200"]:hover {
+  --tw-shadow-color: rgb(0 0 0 / 30%);
+}
+
+/* Comment Component */
+html.dark .profile-theme app-comments {
+  color: #f1f5f9;
+}
+
+/* =========================================
+   J@CODE - OCEAN THEME
+   Deep Marine + Cyan
+   Overrides Dark Theme only when Ocean is active
+========================================= */
+
+html.ocean.dark {
+  color-scheme: dark;
+
+  --color-light-grey: #062b3a;
+  --color-bg-blue: #10485a;
+  --color-border-blue: #1c6173;
+
+  --app-bg: #062b3a;
+  --app-surface: #0c4052;
+  --app-surface-secondary: #105568;
+
+  --app-text: #ecfeff;
+  --app-text-secondary: #a5d5df;
+  --app-border: #1b596b;
+
+  --dark-hover: #164e63;
+
+  background-color: var(--app-bg);
+  color: var(--app-text);
+}
+
+/* =========================================
+   GLOBAL BACKGROUNDS
+========================================= */
+
+html.ocean.dark body {
+  background-color: var(--app-bg);
+  color: var(--app-text);
+}
+
+html.ocean.dark .bg-white,
+html.ocean.dark [class~="bg-white/90"],
+html.ocean.dark [class~="bg-white/80"],
+html.ocean.dark [class~="bg-white/70"] {
+  background-color: var(--app-surface);
+}
+
+html.ocean.dark [class~="bg-slate-50"],
+html.ocean.dark [class~="bg-slate-50/70"],
+html.ocean.dark [class~="bg-slate-50/80"],
+html.ocean.dark [class~="bg-gray-50"],
+html.ocean.dark [class~="bg-gray-100"],
+html.ocean.dark [class~="bg-zinc-50"],
+html.ocean.dark [class~="bg-zinc-100"] {
+  background-color: var(--app-surface-secondary);
+}
+
+html.ocean.dark [class~="bg-slate-100"],
+html.ocean.dark [class~="bg-slate-200"],
+html.ocean.dark [class~="bg-gray-200"],
+html.ocean.dark [class~="bg-gray-300"],
+html.ocean.dark [class~="bg-zinc-200"],
+html.ocean.dark [class~="bg-zinc-300"],
+html.ocean.dark [class~="bg-neutral-200"],
+html.ocean.dark [class~="bg-neutral-300"] {
+  background-color: #164e63;
+}
+
+html.ocean.dark [class~="bg-slate-300"] {
+  background-color: #226477;
+}
+
+/* =========================================
+   OCEAN - COLORED BACKGROUNDS
+========================================= */
+
+/* Blue */
+html.ocean.dark [class~="bg-blue-50"],
+html.ocean.dark [class~="bg-blue-50/40"],
+html.ocean.dark [class~="bg-blue-50/50"],
+html.ocean.dark [class~="bg-blue-100"] {
+  background-color: #10485a;
+}
+
+html.ocean.dark [class~="bg-blue-200"] {
+  background-color: #176477;
+}
+
+/* Indigo */
+html.ocean.dark [class~="bg-indigo-50"],
+html.ocean.dark [class~="bg-indigo-100"] {
+  background-color: #173f59;
+}
+
+/* Sky */
+html.ocean.dark [class~="bg-sky-50"],
+html.ocean.dark [class~="bg-sky-100"] {
+  background-color: #10485a;
+}
+
+/* Cyan */
+html.ocean.dark [class~="bg-cyan-50"],
+html.ocean.dark [class~="bg-cyan-100"] {
+  background-color: #10485a;
+}
+
+html.ocean.dark [class~="bg-cyan-200"] {
+  background-color: #176477;
+}
+
+/* Emerald */
+html.ocean.dark [class~="bg-emerald-50"],
+html.ocean.dark [class~="bg-emerald-100"] {
+  background-color: #123f3d;
+}
+
+html.ocean.dark [class~="bg-emerald-200"] {
+  background-color: #1b5b52;
+}
+
+/* Violet */
+html.ocean.dark [class~="bg-violet-50"],
+html.ocean.dark [class~="bg-violet-100"] {
+  background-color: #303653;
+}
+
+/* Red */
+html.ocean.dark [class~="bg-red-50"],
+html.ocean.dark [class~="bg-red-100"] {
+  background-color: #492d3b;
+}
+
+/* Pink */
+html.ocean.dark [class~="bg-pink-50"],
+html.ocean.dark [class~="bg-pink-100"] {
+  background-color: #492d45;
+}
+
+/* Orange */
+html.ocean.dark [class~="bg-orange-50"],
+html.ocean.dark [class~="bg-orange-100"] {
+  background-color: #493b2b;
+}
+
+/* =========================================
+   OCEAN - TEXT COLORS
+========================================= */
+
+html.ocean.dark [class~="text-slate-900"],
+html.ocean.dark [class~="text-slate-800"],
+html.ocean.dark [class~="text-gray-900"],
+html.ocean.dark [class~="text-gray-800"],
+html.ocean.dark [class~="text-zinc-900"],
+html.ocean.dark [class~="text-zinc-800"] {
+  color: #ecfeff;
+}
+
+html.ocean.dark [class~="text-slate-700"],
+html.ocean.dark [class~="text-gray-700"],
+html.ocean.dark [class~="text-zinc-700"] {
+  color: #d5f1f5;
+}
+
+html.ocean.dark [class~="text-slate-600"],
+html.ocean.dark [class~="text-gray-600"],
+html.ocean.dark [class~="text-zinc-600"] {
+  color: #b9e1e8;
+}
+
+html.ocean.dark [class~="text-slate-500"],
+html.ocean.dark [class~="text-gray-500"],
+html.ocean.dark [class~="text-zinc-500"] {
+  color: #a5d5df;
+}
+
+html.ocean.dark [class~="text-slate-400"],
+html.ocean.dark [class~="text-gray-400"],
+html.ocean.dark [class~="text-zinc-400"] {
+  color: #86bdca;
+}
+
+/* Cyan / Blue Accent */
+html.ocean.dark [class~="text-blue-600"],
+html.ocean.dark [class~="text-blue-500"],
+html.ocean.dark [class~="text-blue-700"],
+html.ocean.dark [class~="text-cyan-600"] {
+  color: #67e8f9;
+}
+
+html.ocean.dark [class~="text-blue-400"],
+html.ocean.dark [class~="text-cyan-400"] {
+  color: #22d3ee;
+}
+
+/* =========================================
+   OCEAN - BORDERS
+========================================= */
+
+html.ocean.dark [class~="border-slate-100"],
+html.ocean.dark [class~="border-slate-200"],
+html.ocean.dark [class~="border-slate-200/70"],
+html.ocean.dark [class~="border-slate-200/80"],
+html.ocean.dark [class~="border-slate-300"],
+html.ocean.dark [class~="border-gray-100"],
+html.ocean.dark [class~="border-gray-200"],
+html.ocean.dark [class~="border-gray-300"],
+html.ocean.dark [class~="border-zinc-100"],
+html.ocean.dark [class~="border-zinc-200"],
+html.ocean.dark [class~="border-neutral-100"],
+html.ocean.dark [class~="border-neutral-200"] {
+  border-color: var(--app-border);
+}
+
+html.ocean.dark [class~="border-blue-100"],
+html.ocean.dark [class~="border-blue-200"],
+html.ocean.dark [class~="border-cyan-100"],
+html.ocean.dark [class~="border-cyan-200"] {
+  border-color: #1b6578;
+}
+
+html.ocean.dark [class~="border-blue-300"],
+html.ocean.dark [class~="border-cyan-300"] {
+  border-color: #27869a;
+}
+
+html.ocean.dark [class~="border-white"] {
+  border-color: var(--app-surface);
+}
+
+/* =========================================
+   OCEAN - PRIMARY BUTTONS
+========================================= */
+
+html.ocean.dark [class~="bg-blue-600"] {
+  background-color: #0891b2;
+  color: #ffffff;
+}
+
+html.ocean.dark [class~="hover:bg-blue-700"]:hover {
+  background-color: #0e7490;
+}
+
+html.ocean.dark [class~="bg-blue-500"] {
+  background-color: #06b6d4;
+}
+
+html.ocean.dark [class~="bg-cyan-600"] {
+  background-color: #0891b2;
+}
+
+html.ocean.dark [class~="hover:bg-cyan-700"]:hover {
+  background-color: #0e7490;
+}
+
+/* =========================================
+   OCEAN - HOVER STATES
+========================================= */
+
+html.ocean.dark [class~="hover:bg-slate-50"]:hover,
+html.ocean.dark [class~="hover:bg-slate-100"]:hover,
+html.ocean.dark [class~="hover:bg-gray-50"]:hover,
+html.ocean.dark [class~="hover:bg-gray-100"]:hover,
+html.ocean.dark [class~="hover:bg-zinc-50"]:hover {
+  background-color: #164e63;
+}
+
+html.ocean.dark [class~="hover:bg-blue-50"]:hover {
+  background-color: #15566a;
+}
+
+html.ocean.dark [class~="hover:bg-blue-100"]:hover {
+  background-color: #176477;
+}
+
+html.ocean.dark [class~="hover:bg-emerald-50"]:hover {
+  background-color: #1b5b52;
+}
+
+html.ocean.dark [class~="hover:bg-violet-50"]:hover {
+  background-color: #403b63;
+}
+
+html.ocean.dark [class~="hover:bg-red-50"]:hover {
+  background-color: #492d3b;
+}
+
+/* =========================================
+   OCEAN - INPUTS
+========================================= */
+
+html.ocean.dark input:not([type="file"]):not([type="checkbox"]):not([type="radio"]),
+html.ocean.dark textarea,
+html.ocean.dark select,
+html.ocean.dark .input-field {
+  color: #ecfeff;
+  background-color: #105568;
+  border-color: #1b6578;
+}
+
+html.ocean.dark input::placeholder,
+html.ocean.dark textarea::placeholder {
+  color: #86bdca;
+}
+
+html.ocean.dark input:focus,
+html.ocean.dark textarea:focus,
+html.ocean.dark select:focus {
+  background-color: #0c4052;
+  border-color: #22d3ee;
+}
+
+html.ocean.dark option {
+  background-color: #0c4052;
+  color: #ecfeff;
+}
+
+/* =========================================
+   OCEAN - COMPONENTS
+========================================= */
+
+html.ocean.dark .active-tab {
+  background-color: #15566a;
+  color: #67e8f9;
+}
+
+html.ocean.dark .tab-btn {
+  color: #b9e1e8;
+}
+
+html.ocean.dark .tab-btn:hover {
+  color: #ecfeff;
+}
+
+/* Dividers */
+html.ocean.dark [class~="divide-slate-100"] > :not(:last-child),
+html.ocean.dark [class~="divide-slate-200"] > :not(:last-child),
+html.ocean.dark hr {
+  border-color: var(--app-border);
+}
+
+/* Disabled */
+html.ocean.dark [class~="disabled:bg-slate-300"]:disabled {
+  background-color: #226477;
+  color: #86bdca;
+}
+
+/* Shadows */
+html.ocean.dark [class~="shadow-sm"],
+html.ocean.dark [class~="shadow-md"],
+html.ocean.dark [class~="shadow-lg"],
+html.ocean.dark [class~="shadow-xl"] {
+  --tw-shadow-color: rgb(0 0 0 / 30%);
+}
+
+/* =========================================
+   OCEAN - COMMENTS
+========================================= */
+
+html.ocean.dark .comments-theme {
+  background-color: #0c4052;
+  color: #ecfeff;
+}
+
+html.ocean.dark .comments-theme [class~="bg-white"] {
+  background-color: #0c4052;
+}
+
+html.ocean.dark .comments-theme [class*="bg-slate-50"] {
+  background-color: #105568;
+}
+
+html.ocean.dark .comments-theme [class~="bg-slate-100"],
+html.ocean.dark .comments-theme [class~="bg-slate-200"] {
+  background-color: #164e63;
+}
+
+html.ocean.dark .comments-theme [class~="bg-blue-50"],
+html.ocean.dark .comments-theme [class~="bg-blue-50/50"] {
+  background-color: #10485a;
+}
+
+html.ocean.dark .comments-theme [class*="border-slate-100"],
+html.ocean.dark .comments-theme [class*="border-slate-200"] {
+  border-color: #1b596b;
+}
+
+html.ocean.dark .comments-theme [class*="border-blue-100"],
+html.ocean.dark .comments-theme [class*="border-blue-200"] {
+  border-color: #1b6578;
+}
+
+html.ocean.dark .comments-theme [class~="text-slate-900"],
+html.ocean.dark .comments-theme [class~="text-slate-800"] {
+  color: #ecfeff;
+}
+
+html.ocean.dark .comments-theme [class~="text-slate-700"] {
+  color: #d5f1f5;
+}
+
+html.ocean.dark .comments-theme [class~="text-slate-600"],
+html.ocean.dark .comments-theme [class~="text-slate-500"] {
+  color: #b9e1e8;
+}
+
+html.ocean.dark .comments-theme [class~="text-slate-400"] {
+  color: #86bdca;
+}
+
+html.ocean.dark .comments-theme textarea {
+  background-color: transparent;
+  color: #ecfeff;
+}
+
+html.ocean.dark .comments-theme textarea::placeholder {
+  color: #86bdca;
+}
+
+html.ocean.dark .comments-theme [class~="hover:bg-white"]:hover {
+  background-color: #164e63;
+}
+
+html.ocean.dark .comments-theme form > div[class*="bg-slate-50"] {
+  background-color: #0c4052;
+}
+
+/* =========================================
+   OCEAN - POST DETAILS
+========================================= */
+
+html.ocean.dark .post-details-theme {
+  color: #ecfeff;
+}
+
+html.ocean.dark .post-details-theme [class~="bg-white"] {
+  background-color: #0c4052;
+}
+
+html.ocean.dark .post-details-theme [class*="bg-slate-50"] {
+  background-color: #105568;
+}
+
+html.ocean.dark .post-details-theme [class*="bg-slate-100"],
+html.ocean.dark .post-details-theme [class*="bg-slate-200"] {
+  background-color: #164e63;
+}
+
+html.ocean.dark .post-details-theme [class*="bg-blue-50"] {
+  background-color: #10485a;
+}
+
+html.ocean.dark .post-details-theme [class*="hover:bg-slate-50"]:hover,
+html.ocean.dark .post-details-theme [class*="hover:bg-slate-100"]:hover {
+  background-color: #164e63;
+}
+
+html.ocean.dark .post-details-theme [class*="hover:bg-blue-50"]:hover {
+  background-color: #15566a;
+}
+
+html.ocean.dark .post-details-theme [class*="border-slate-100"],
+html.ocean.dark .post-details-theme [class*="border-slate-200"] {
+  border-color: #1b596b;
+}
+
+html.ocean.dark .post-details-theme [class*="border-blue-100"],
+html.ocean.dark .post-details-theme [class*="border-blue-200"] {
+  border-color: #1b6578;
+}
+
+html.ocean.dark .post-details-theme [class~="text-slate-900"],
+html.ocean.dark .post-details-theme [class~="text-slate-800"] {
+  color: #ecfeff;
+}
+
+html.ocean.dark .post-details-theme [class~="text-slate-700"] {
+  color: #d5f1f5;
+}
+
+html.ocean.dark .post-details-theme [class~="text-slate-600"],
+html.ocean.dark .post-details-theme [class~="text-slate-500"] {
+  color: #b9e1e8;
+}
+
+html.ocean.dark .post-details-theme [class~="text-slate-400"] {
+  color: #86bdca;
+}
+
+html.ocean.dark .post-details-theme textarea,
+html.ocean.dark .post-details-theme select {
+  background-color: #105568;
+  color: #ecfeff;
+  border-color: #1b596b;
+}
+
+html.ocean.dark .post-details-theme textarea::placeholder {
+  color: #86bdca;
+}
+
+html.ocean.dark .post-details-theme select option {
+  background-color: #0c4052;
+  color: #ecfeff;
+}
+
+html.ocean.dark .post-details-theme [class~="hover:bg-white"]:hover {
+  background-color: #164e63;
+}
+
+html.ocean.dark .post-details-theme [class*="border-t"],
+html.ocean.dark .post-details-theme [class*="border-b"] {
+  border-color: #1b596b;
+}
+
+html.ocean.dark .post-details-theme [class~="bg-blue-600"] {
+  background-color: #0891b2;
+}
+
+html.ocean.dark .post-details-theme [class~="hover:bg-blue-700"]:hover {
+  background-color: #0e7490;
+}
+
+/* =========================================
+   OCEAN - PROFILE
+========================================= */
+
+html.ocean.dark .profile-theme {
+  background-color: #062b3a;
+  color: #ecfeff;
+}
+
+html.ocean.dark .profile-theme [class~="bg-white"] {
+  background-color: #0c4052;
+}
+
+/* Profile information gradient */
+html.ocean.dark .profile-theme [class*="from-[#F1F7FF]"] {
+  --tw-gradient-from: #0c4052 var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(12 64 82 / 0%) var(--tw-gradient-to-position);
+}
+
+html.ocean.dark .profile-theme [class*="to-white"] {
+  --tw-gradient-to: #0c4052 var(--tw-gradient-to-position);
+}
+
+/* Slate backgrounds */
+html.ocean.dark .profile-theme [class*="bg-slate-50"] {
+  background-color: #105568;
+}
+
+html.ocean.dark .profile-theme [class*="bg-slate-100"],
+html.ocean.dark .profile-theme [class*="bg-slate-200"] {
+  background-color: #164e63;
+}
+
+/* Blue backgrounds */
+html.ocean.dark .profile-theme [class*="bg-blue-50"] {
+  background-color: #10485a;
+}
+
+html.ocean.dark .profile-theme [class*="bg-blue-100"] {
+  background-color: #15566a;
+}
+
+/* Other backgrounds */
+html.ocean.dark .profile-theme [class*="bg-indigo-50"] {
+  background-color: #173f59;
+}
+
+html.ocean.dark .profile-theme [class*="bg-sky-50"] {
+  background-color: #10485a;
+}
+
+html.ocean.dark .profile-theme [class*="bg-emerald-50"] {
+  background-color: #123f3d;
+}
+
+/* Profile text */
+html.ocean.dark .profile-theme [class~="text-slate-900"],
+html.ocean.dark .profile-theme [class~="text-slate-800"] {
+  color: #ecfeff;
+}
+
+html.ocean.dark .profile-theme [class~="text-slate-700"] {
+  color: #d5f1f5;
+}
+
+html.ocean.dark .profile-theme [class~="text-slate-600"],
+html.ocean.dark .profile-theme [class~="text-slate-500"] {
+  color: #b9e1e8;
+}
+
+html.ocean.dark .profile-theme [class~="text-slate-400"] {
+  color: #86bdca;
+}
+
+/* Profile borders */
+html.ocean.dark .profile-theme [class*="border-slate-100"],
+html.ocean.dark .profile-theme [class*="border-slate-200"],
+html.ocean.dark .profile-theme [class*="divide-slate-200"] > * + * {
+  border-color: #1b596b;
+}
+
+html.ocean.dark .profile-theme [class*="border-blue-200"],
+html.ocean.dark .profile-theme [class*="border-blue-300"] {
+  border-color: #1b6578;
+}
+
+html.ocean.dark .profile-theme [class*="via-slate-200"] {
+  --tw-gradient-via: #1b596b var(--tw-gradient-via-position);
+}
+
+html.ocean.dark .profile-theme [class*="border-t"],
+html.ocean.dark .profile-theme [class*="border-b"] {
+  border-color: #1b596b;
+}
+
+/* Profile hover */
+html.ocean.dark .profile-theme [class*="hover:bg-slate-50"]:hover,
+html.ocean.dark .profile-theme [class*="hover:bg-slate-100"]:hover {
+  background-color: #164e63;
+}
+
+html.ocean.dark .profile-theme [class*="hover:bg-blue-50"]:hover {
+  background-color: #15566a;
+}
+
+html.ocean.dark .profile-theme [class*="hover:bg-blue-100"]:hover {
+  background-color: #176477;
+}
+
+html.ocean.dark .profile-theme [class*="hover:text-slate-700"]:hover {
+  color: #ecfeff;
+}
+
+/* Profile accent */
+html.ocean.dark .profile-theme [class~="text-blue-600"],
+html.ocean.dark .profile-theme [class~="text-blue-500"] {
+  color: #67e8f9;
+}
+
+/* Profile primary buttons */
+html.ocean.dark .profile-theme [class~="bg-blue-600"] {
+  background-color: #0891b2;
+  color: #ffffff;
+}
+
+html.ocean.dark .profile-theme [class*="hover:bg-blue-700"]:hover {
+  background-color: #0e7490;
+}
+
+/* Profile forms */
+html.ocean.dark .profile-theme textarea,
+html.ocean.dark .profile-theme select {
+  background-color: #105568;
+  color: #ecfeff;
+  border-color: #1b596b;
+}
+
+html.ocean.dark .profile-theme textarea::placeholder {
+  color: #86bdca;
+}
+
+html.ocean.dark .profile-theme select option {
+  background-color: #0c4052;
+  color: #ecfeff;
+}
+
+/* Profile modal */
+html.ocean.dark .profile-theme [class*="bg-slate-950"] {
+  background-color: rgb(2 20 30 / 85%);
+}
+
+html.ocean.dark .profile-theme [class*="bg-slate-50/70"] {
+  background-color: #105568;
+}
+
+html.ocean.dark .profile-theme app-comments {
+  color: #ecfeff;
+}
+
+/* =========================================
+   OCEAN - NAVBAR & GENERAL TRANSITIONS
+========================================= */
+
+html.ocean.dark header {
+  border-color: #1b596b;
+  background-color: rgb(12 64 82 / 95%);
+}
+
+html.ocean.dark body,
+html.ocean.dark main,
+html.ocean.dark section,
+html.ocean.dark article,
+html.ocean.dark form,
+html.ocean.dark textarea,
+html.ocean.dark select,
+html.ocean.dark input {
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease;
+}

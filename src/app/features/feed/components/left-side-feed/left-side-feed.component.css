@@ -1,0 +1,10 @@
+:host {
+  display: block;
+  position: sticky;
+  top: 6rem;
+  align-self: start;
+  max-height: calc(100vh - 6rem);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}

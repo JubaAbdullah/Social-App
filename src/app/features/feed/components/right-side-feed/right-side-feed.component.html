@@ -1,0 +1,125 @@
+<!-- Right Side Feed -->
+<aside class="w-full space-y-5">
+  <!-- People To Follow -->
+  <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+    <!-- Header -->
+    <div class="p-4 pb-3">
+      <div class="mb-2 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+            <i class="fa-solid fa-user-plus text-sm"></i>
+          </div>
+
+          <h2 class="text-sm font-bold text-slate-800">People to Follow</h2>
+        </div>
+
+        <span class="rounded-full bg-blue-50 px-2.5 py-1 text-xs font-bold text-blue-600">
+          {{ suggestions().length }}
+        </span>
+      </div>
+
+      <p class="text-xs leading-relaxed text-slate-500">
+        Discover active people you may want to connect with next.
+      </p>
+    </div>
+
+    <!-- Search -->
+    <div class="px-4 pb-4">
+      <div class="group relative">
+        <i
+          class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 transition-colors group-focus-within:text-blue-600"
+        ></i>
+
+        <input
+          [(ngModel)]="searchWord"
+          type="text"
+          placeholder="Search suggestions..."
+          class="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-9 pr-3 text-xs text-slate-700 outline-none transition-all placeholder:text-slate-400 focus:border-blue-400 focus:bg-white focus:ring-4 focus:ring-blue-50"
+        />
+      </div>
+    </div>
+
+    <!-- Suggested Users -->
+    <div class="space-y-3 px-3 pb-3">
+      @for (user of suggestions() | follow : searchWord(); track user._id) {
+        <div
+          (click)="gotoUserProfile(user._id)"
+          class="cursor-pointer group rounded-xl border border-slate-200 p-3 transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-md"
+        >
+          <!-- User Info -->
+          <div class="flex items-center gap-2.5">
+            <img
+              (click)="gotoUserProfile(user._id)"
+              [src]="user.photo"
+              [alt]="user.name"
+              class="cursor-pointer h-10 w-10 shrink-0 rounded-full border-2 border-white object-cover shadow-sm transition-transform duration-300 group-hover:scale-105"
+            />
+
+            <div class="min-w-0 flex-1">
+              <h3
+                (click)="gotoUserProfile(user._id)"
+                class="cursor-pointer truncate text-xs font-bold text-slate-800 transition-colors group-hover:text-blue-600"
+              >
+                {{ user.name }}
+              </h3>
+
+              <p class="truncate text-[10px] text-slate-400">
+                {{ user.username }}
+              </p>
+
+              <p class="mt-1 text-[10px] font-medium text-slate-500">
+                <i class="fa-solid fa-users mr-1 text-blue-500"></i>
+                {{ user.mutualFollowersCount }} mutual connections
+              </p>
+            </div>
+
+            <!-- Follow Button -->
+            <button
+              (click)="followUnfollowUser(user._id)"
+              type="button"
+              [class.bg-blue-600]="isFollowing(user._id)"
+              [class.text-white]="isFollowing(user._id)"
+              [class.bg-blue-50]="!isFollowing(user._id)"
+              [class.text-blue-600]="!isFollowing(user._id)"
+              [class.hover:bg-blue-700]="isFollowing(user._id)"
+              [class.hover:bg-blue-600]="!isFollowing(user._id)"
+              [class.hover:text-white]="!isFollowing(user._id)"
+              class="cursor-pointer shrink-0 rounded-lg px-2.5 py-1.5 text-[10px] font-bold transition-all duration-300 active:scale-95"
+            >
+              @if (isFollowing(user._id)) {
+                <i class="fa-solid fa-check mr-1"></i>
+                Following
+              } @else {
+                <i class="fa-solid fa-user-plus mr-1"></i>
+                Follow
+              }
+            </button>
+          </div>
+
+          <!-- User Stats -->
+          <div class="mt-3 flex items-center gap-2 border-t border-slate-100 pt-2.5">
+            <span
+              class="rounded-full bg-slate-50 px-2.5 py-1 text-[10px] font-medium text-slate-500"
+            >
+              {{ user.followersCount }} followers
+            </span>
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- View All -->
+    <div class="border-t border-slate-100 p-3">
+      <button
+        routerLink="/suggestions"
+        type="button"
+        class="cursor-pointer flex w-full items-center justify-center gap-2 rounded-xl bg-slate-50 py-2.5 text-xs font-bold text-slate-600 transition-all duration-300 hover:bg-blue-50 hover:text-blue-600"
+      >
+        View all suggestions
+        <i
+          class="fa-solid fa-arrow-right text-[10px] transition-transform group-hover:translate-x-1"
+        ></i>
+      </button>
+    </div>
+  </section>
+</aside>

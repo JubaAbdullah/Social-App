@@ -1,0 +1,826 @@
+
+<section class="comments-theme overflow-hidden bg-white">
+  <!-- Comments List -->
+  <div class="space-y-5 px-4 py-5 sm:px-5">
+
+    <!-- TOP COMMENT REPLIES -->
+    @if (topComment(); as top) {
+      <div class="space-y-3">
+        <!-- Top Comment Actions -->
+        <div class="flex flex-wrap items-center gap-4 px-2">
+          <button
+            type="button"
+            (click)="startReply(top._id)"
+            class="text-[11px] font-bold text-slate-500 transition hover:text-blue-600"
+          >
+            {{ replyToCommentId() === top._id ? 'Cancel Reply' : 'Reply' }}
+          </button>
+
+          @if ((top.repliesCount ?? 0) > 0) {
+            <button
+              type="button"
+              (click)="toggleReplies(top._id)"
+              class="inline-flex items-center gap-1 text-[11px] font-bold text-blue-600 transition hover:text-blue-800"
+            >
+              <i
+                class="fa-solid"
+                [ngClass]="showReplies() === top._id ? 'fa-chevron-up' : 'fa-chevron-down'"
+              ></i>
+
+              {{ showReplies() === top._id ? 'Hide Replies' : 'View Replies' }}
+              ({{ top.repliesCount ?? 0 }})
+            </button>
+          }
+        </div>
+
+        <!-- Top Comment Reply Form -->
+        @if (replyToCommentId() === top._id) {
+          <form
+            (submit)="submitReply($event, top._id)"
+            class="ml-4 space-y-3 border-l-2 border-blue-100 pl-4"
+          >
+            <div class="flex items-start gap-2">
+              <img
+                [src]="userData.photo"
+                [alt]="userData.name"
+                class="h-8 w-8 shrink-0 rounded-full border border-slate-100 object-cover"
+              />
+
+              <div class="min-w-0 flex-1">
+                <div
+                  class="overflow-hidden rounded-xl border border-blue-100 bg-white shadow-sm transition focus-within:border-blue-400 focus-within:ring-4 focus-within:ring-blue-50"
+                >
+                  <textarea
+                    [formControl]="replyInput"
+                    rows="2"
+                    placeholder="Write a reply..."
+                    class="w-full resize-none border-0 bg-transparent px-3 py-3 text-xs text-slate-700 outline-none placeholder:text-slate-400 focus:ring-0"
+                  ></textarea>
+
+                  @if (replyImagePreview()) {
+                    <div class="relative mx-3 mb-3 overflow-hidden rounded-xl border border-slate-100">
+                      <img
+                        [src]="replyImagePreview()"
+                        alt="Reply image preview"
+                        class="max-h-[180px] w-full object-contain"
+                      />
+
+                      <button
+                        type="button"
+                        (click)="removeReplyImage()"
+                        class="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-lg bg-white text-red-500 shadow-md transition hover:bg-red-50"
+                      >
+                        <i class="fa-solid fa-xmark"></i>
+                      </button>
+                    </div>
+                  }
+
+                  <div class="flex items-center justify-between border-t border-slate-100 px-2 py-2">
+                    <label
+                      class="flex cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-[11px] font-bold text-slate-500 transition hover:bg-blue-50 hover:text-blue-600"
+                    >
+                      <i class="fa-regular fa-image"></i>
+                      Photo
+
+                      <input
+                        type="file"
+                        accept="image/*"
+                        hidden
+                        (change)="selectReplyImage($event)"
+                      />
+                    </label>
+
+                    <button
+                      type="submit"
+                      [disabled]="isCreatingReply()"
+                      class="flex items-center gap-2 rounded-lg bg-blue-600 px-3 py-2 text-[11px] font-bold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                      @if (isCreatingReply()) {
+                        <i class="fa-solid fa-spinner animate-spin"></i>
+                        Sending...
+                      } @else {
+                        Reply
+                        <i class="fa-solid fa-paper-plane"></i>
+                      }
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </form>
+        }
+
+        <!-- Top Comment Replies List -->
+        @if (showReplies() === top._id) {
+          <div class="ml-4 space-y-4 border-l-2 border-blue-100 pl-4">
+            @if (commentReplies()[top._id]?.length) {
+              @for (reply of commentReplies()[top._id]; track reply._id) {
+                <div class="flex items-start gap-2">
+                  <img
+                    [src]="reply.commentCreator.photo"
+                    [alt]="reply.commentCreator.name"
+                    class="h-8 w-8 shrink-0 rounded-full border border-slate-100 object-cover"
+                  />
+
+                  <div class="min-w-0 flex-1">
+                    <div class="relative rounded-xl border border-slate-100 bg-slate-50 px-3 py-2.5">
+                      <div class="flex items-start justify-between gap-2">
+                        <div class="min-w-0">
+                          <h5 class="text-xs font-extrabold text-slate-900">
+                            {{ reply.commentCreator.name }}
+                          </h5>
+
+                          <p class="mt-0.5 text-[10px] font-medium text-slate-400">
+                            @{{ reply.commentCreator.username }}
+                          </p>
+                        </div>
+
+                        @if (reply.commentCreator._id === userData._id) {
+                          <div class="relative">
+                            <button
+                              type="button"
+                              (click)="showReplyMenu.set(showReplyMenu() === reply._id ? null : reply._id)"
+                              class="flex h-7 w-7 items-center justify-center rounded-full text-slate-400 transition hover:bg-white hover:text-slate-700"
+                            >
+                              <i class="fa-solid fa-ellipsis"></i>
+                            </button>
+
+                            @if (showReplyMenu() === reply._id) {
+                              <div class="absolute right-0 top-8 z-50 w-40 rounded-xl border border-slate-100 bg-white p-1.5 shadow-xl">
+                                <button
+                                  type="button"
+                                  (click)="startEditReply(reply)"
+                                  class="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium text-slate-700 transition hover:bg-blue-50 hover:text-blue-600"
+                                >
+                                  <i class="fa-regular fa-pen-to-square"></i>
+                                  Edit reply
+                                </button>
+
+                                <button
+                                  type="button"
+                                  (click)="deleteReply(top._id, reply._id)"
+                                  class="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium text-red-500 transition hover:bg-red-50"
+                                >
+                                  <i class="fa-regular fa-trash-can"></i>
+                                  Delete reply
+                                </button>
+                              </div>
+                            }
+                          </div>
+                        }
+                      </div>
+
+                      @if (editReplyId() === reply._id) {
+                        <form
+                          (submit)="submitEditReply($event, reply._id)"
+                          class="mt-3 space-y-3"
+                        >
+                          <textarea
+                            [formControl]="editReplyInput"
+                            rows="2"
+                            class="w-full resize-none rounded-lg border border-blue-200 bg-white p-3 text-xs text-slate-700 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-50"
+                            placeholder="Edit your reply..."
+                          ></textarea>
+
+                          @if (editReplyImagePreview()) {
+                            <div class="relative overflow-hidden rounded-lg border border-slate-200 bg-white">
+                              <img
+                                [src]="editReplyImagePreview()"
+                                alt="Reply image preview"
+                                class="max-h-[180px] w-full object-contain"
+                              />
+
+                              <button
+                                type="button"
+                                (click)="editReplySelectedImage.set(null); editReplyImagePreview.set(null)"
+                                class="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-lg bg-white text-red-500 shadow-md transition hover:bg-red-50"
+                              >
+                                <i class="fa-solid fa-xmark"></i>
+                              </button>
+                            </div>
+                          }
+
+                          <label
+                            class="flex cursor-pointer items-center gap-2 rounded-lg border border-dashed border-blue-200 bg-white px-3 py-2 text-[11px] font-bold text-blue-600 transition hover:bg-blue-50"
+                          >
+                            <i class="fa-regular fa-image"></i>
+                            Change Reply Image
+
+                            <input
+                              type="file"
+                              accept="image/*"
+                              hidden
+                              (change)="selectEditReplyImage($event)"
+                            />
+                          </label>
+
+                          <div class="flex justify-end gap-2">
+                            <button
+                              type="button"
+                              (click)="cancelEditReply()"
+                              [disabled]="isUpdatingReply()"
+                              class="rounded-lg border border-slate-200 px-3 py-2 text-[11px] font-bold text-slate-600 transition hover:bg-slate-100 disabled:opacity-50"
+                            >
+                              Cancel
+                            </button>
+
+                            <button
+                              type="submit"
+                              [disabled]="isUpdatingReply()"
+                              class="flex items-center gap-2 rounded-lg bg-blue-600 px-3 py-2 text-[11px] font-bold text-white transition hover:bg-blue-700 disabled:opacity-50"
+                            >
+                              @if (isUpdatingReply()) {
+                                <i class="fa-solid fa-spinner animate-spin"></i>
+                                Saving...
+                              } @else {
+                                <i class="fa-solid fa-check"></i>
+                                Save
+                              }
+                            </button>
+                          </div>
+                        </form>
+                      } @else {
+                        <p class="mt-2 break-words text-xs leading-5 text-slate-700">
+                          {{ reply.content }}
+                        </p>
+
+                        @if (reply.image) {
+                          <div class="mt-2 overflow-hidden rounded-lg border border-slate-200">
+                            <img
+                              [src]="reply.image"
+                              alt="Reply image"
+                              class="max-h-[250px] w-full object-contain"
+                              loading="lazy"
+                            />
+                          </div>
+                        }
+                      }
+                    </div>
+
+                    <div class="mt-2 flex flex-wrap items-center gap-4 px-1">
+                      <span class="text-[10px] font-medium text-slate-400">
+                        <i class="fa-regular fa-clock mr-1"></i>
+                        {{ reply.createdAt | timeAgo: currentTime() }}
+                      </span>
+
+                      <button
+                        type="button"
+                        (click)="likeUnlikeReply(top._id, reply._id)"
+                        [ngClass]="{
+                          'text-blue-600': reply.likes.includes(userData._id),
+                          'text-slate-500': !reply.likes.includes(userData._id)
+                        }"
+                        class="inline-flex items-center gap-1 text-[10px] font-bold transition hover:text-blue-600"
+                      >
+                        <i class="fa-regular fa-thumbs-up"></i>
+                        Like
+                        <span class="text-slate-400">({{ reply.likes.length }})</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              }
+            } @else {
+              <p class="py-2 text-xs text-slate-400">No replies yet.</p>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="border-b border-slate-100"></div>
+    }
+
+    <!-- ORDINARY COMMENTS -->
+    @for (comment of postComments(); track comment._id) {
+      @if (comment._id !== topCommentId()) {
+        <div class="group flex items-start gap-3">
+          <!-- Avatar -->
+          <img
+            [src]="comment.commentCreator.photo"
+            [alt]="comment.commentCreator.name"
+            class="h-10 w-10 shrink-0 rounded-full border border-slate-100 object-cover shadow-sm transition duration-300 group-hover:scale-105"
+          />
+
+          <div class="min-w-0 flex-1">
+            <!-- Comment Bubble -->
+            <div class="rounded-2xl rounded-tl-md border border-slate-100 bg-slate-50/80 px-4 py-3 transition duration-300 hover:border-blue-100 hover:bg-blue-50/30">
+              <!-- User Info -->
+              <div class="flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <h4 class="truncate text-[13px] font-extrabold text-slate-900">
+                    {{ comment.commentCreator.name }}
+                  </h4>
+
+                  <p class="mt-0.5 truncate text-[10px] font-medium text-slate-400">
+                    @{{ comment.commentCreator.username }}
+                  </p>
+                </div>
+
+                @if (comment.commentCreator._id === userData._id) {
+                  <div class="relative">
+                    <button
+                      type="button"
+                      (click)="showCommentMenu.set(showCommentMenu() === comment._id ? null : comment._id)"
+                      class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-slate-400 transition hover:bg-white hover:text-slate-700"
+                    >
+                      <i class="fa-solid fa-ellipsis"></i>
+                    </button>
+
+                    @if (showCommentMenu() === comment._id) {
+                      <div class="absolute right-0 top-10 z-50 w-44 rounded-xl border border-slate-100 bg-white p-1.5 shadow-xl">
+                        <button
+                          type="button"
+                          (click)="startEditComment(comment)"
+                          class="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-slate-700 transition hover:bg-blue-50 hover:text-blue-600"
+                        >
+                          <i class="fa-regular fa-pen-to-square"></i>
+                          Edit comment
+                        </button>
+
+                        <button
+                          type="button"
+                          (click)="deleteComment(postId(), comment._id)"
+                          class="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-red-500 transition hover:bg-red-50"
+                        >
+                          <i class="fa-regular fa-trash-can"></i>
+                          Delete comment
+                        </button>
+                      </div>
+                    }
+                  </div>
+                }
+              </div>
+
+              <!-- Comment Content -->
+              @if (editCommentId() === comment._id) {
+                <form
+                  (submit)="submitEditComment($event, comment._id)"
+                  class="mt-3 space-y-3"
+                >
+                  <textarea
+                    [formControl]="editCommentInput"
+                    rows="3"
+                    class="w-full resize-none rounded-xl border border-blue-200 bg-white p-3 text-sm text-slate-700 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-50"
+                    placeholder="Edit your comment..."
+                  ></textarea>
+
+                  @if (editImagePreview()) {
+                    <div class="group relative overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
+                      <img
+                        [src]="editImagePreview()"
+                        alt="Comment image preview"
+                        class="max-h-[300px] w-full object-contain"
+                      />
+
+                      <button
+                        type="button"
+                        (click)="restoreEditCommentImage()"
+                        class="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-xl bg-white text-slate-600 shadow-md transition hover:bg-blue-50 hover:text-blue-600"
+                        title="Restore original image"
+                      >
+                        <i class="fa-solid fa-rotate-left"></i>
+                      </button>
+                    </div>
+                  }
+
+                  <label class="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-blue-200 bg-blue-50/50 px-4 py-3 text-xs font-bold text-blue-600 transition hover:bg-blue-50">
+                    <i class="fa-regular fa-image text-base"></i>
+                    Change Comment Image
+
+                    <input
+                      type="file"
+                      accept="image/*"
+                      hidden
+                      (change)="selectEditCommentImage($event)"
+                    />
+                  </label>
+
+                  <div class="flex justify-end gap-2">
+                    <button
+                      type="button"
+                      (click)="cancelEditComment()"
+                      [disabled]="isUpdatingComment()"
+                      class="rounded-lg border border-slate-200 px-4 py-2 text-xs font-bold text-slate-600 transition hover:bg-slate-100 disabled:opacity-50"
+                    >
+                      Cancel
+                    </button>
+
+                    <button
+                      type="submit"
+                      [disabled]="isUpdatingComment()"
+                      class="flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-xs font-bold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                      @if (isUpdatingComment()) {
+                        <i class="fa-solid fa-spinner animate-spin"></i>
+                        Saving...
+                      } @else {
+                        <i class="fa-solid fa-check"></i>
+                        Save Changes
+                      }
+                    </button>
+                  </div>
+                </form>
+              } @else {
+                <p class="mt-3 break-words text-[13px] leading-6 text-slate-700">
+                  {{ comment.content }}
+                </p>
+              }
+
+              <!-- Comment Image -->
+              @if (comment.image && editCommentId() !== comment._id) {
+                <div class="mt-3 overflow-hidden rounded-xl border border-slate-200">
+                  <img
+                    [src]="comment.image"
+                    alt="Comment image"
+                    class="max-h-[400px] w-full bg-slate-100 object-contain transition-transform duration-300 hover:scale-[1.02]"
+                    loading="lazy"
+                  />
+                </div>
+              }
+            </div>
+
+            <!-- Comment Actions -->
+            <div class="mt-2 flex flex-wrap items-center gap-4 px-2">
+              <span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400">
+                <i class="fa-regular fa-clock text-slate-400"></i>
+                {{ comment.createdAt | timeAgo: currentTime() }}
+              </span>
+
+              <button
+                (click)="getLikeUnlikeComment(postId(), comment._id)"
+                type="button"
+                [ngClass]="{
+                  'text-blue-600': comment.likes.includes(userData._id),
+                  'text-slate-500': !comment.likes.includes(userData._id)
+                }"
+                class="inline-flex cursor-pointer items-center gap-1.5 text-[11px] font-bold transition hover:text-blue-600"
+              >
+                <i class="fa-regular fa-thumbs-up"></i>
+                Like
+                <span class="text-slate-400">({{ comment.likes.length }})</span>
+              </button>
+
+              <!-- Reply Button -->
+              <button
+                type="button"
+                (click)="startReply(comment._id)"
+                class="cursor-pointer text-[11px] font-bold text-slate-500 transition hover:text-blue-600"
+              >
+                {{ replyToCommentId() === comment._id ? 'Cancel Reply' : 'Reply' }}
+              </button>
+
+              <!-- View Replies -->
+              @if ((comment.repliesCount ?? 0) > 0) {
+                <button
+                  type="button"
+                  (click)="toggleReplies(comment._id)"
+                  class="inline-flex items-center gap-1 text-[11px] font-bold text-blue-600 transition hover:text-blue-800"
+                >
+                  <i
+                    class="fa-solid"
+                    [ngClass]="showReplies() === comment._id ? 'fa-chevron-up' : 'fa-chevron-down'"
+                  ></i>
+
+                  {{ showReplies() === comment._id ? 'Hide Replies' : 'View Replies' }}
+                  ({{ comment.repliesCount ?? 0 }})
+                </button>
+              }
+            </div>
+
+            <!-- Reply Form -->
+            @if (replyToCommentId() === comment._id) {
+              <form
+                (submit)="submitReply($event, comment._id)"
+                class="mt-3 ml-3 space-y-3 border-l-2 border-blue-100 pl-4"
+              >
+                <div class="flex items-start gap-2">
+                  <img
+                    [src]="userData.photo"
+                    [alt]="userData.name"
+                    class="h-8 w-8 shrink-0 rounded-full border border-slate-100 object-cover"
+                  />
+
+                  <div class="min-w-0 flex-1">
+                    <div class="overflow-hidden rounded-xl border border-blue-100 bg-white shadow-sm transition focus-within:border-blue-400 focus-within:ring-4 focus-within:ring-blue-50">
+                      <textarea
+                        [formControl]="replyInput"
+                        rows="2"
+                        placeholder="Write a reply..."
+                        class="w-full resize-none border-0 bg-transparent px-3 py-3 text-xs text-slate-700 outline-none placeholder:text-slate-400 focus:ring-0"
+                      ></textarea>
+
+                      @if (replyImagePreview()) {
+                        <div class="relative mx-3 mb-3 overflow-hidden rounded-xl border border-slate-100">
+                          <img
+                            [src]="replyImagePreview()"
+                            alt="Reply image preview"
+                            class="max-h-[180px] w-full object-contain"
+                          />
+
+                          <button
+                            type="button"
+                            (click)="removeReplyImage()"
+                            class="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-lg bg-white text-red-500 shadow-md transition hover:bg-red-50"
+                          >
+                            <i class="fa-solid fa-xmark"></i>
+                          </button>
+                        </div>
+                      }
+
+                      <div class="flex items-center justify-between border-t border-slate-100 px-2 py-2">
+                        <label class="flex cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-[11px] font-bold text-slate-500 transition hover:bg-blue-50 hover:text-blue-600">
+                          <i class="fa-regular fa-image"></i>
+                          Photo
+
+                          <input
+                            type="file"
+                            accept="image/*"
+                            hidden
+                            (change)="selectReplyImage($event)"
+                          />
+                        </label>
+
+                        <button
+                          type="submit"
+                          [disabled]="isCreatingReply()"
+                          class="flex items-center gap-2 rounded-lg bg-blue-600 px-3 py-2 text-[11px] font-bold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+                        >
+                          @if (isCreatingReply()) {
+                            <i class="fa-solid fa-spinner animate-spin"></i>
+                            Sending...
+                          } @else {
+                            Reply
+                            <i class="fa-solid fa-paper-plane"></i>
+                          }
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </form>
+            }
+
+            <!-- Replies List -->
+            @if (showReplies() === comment._id) {
+              <div class="mt-4 ml-4 space-y-4 border-l-2 border-blue-100 pl-4">
+                @if (commentReplies()[comment._id]?.length) {
+                  @for (reply of commentReplies()[comment._id]; track reply._id) {
+                    <div class="flex items-start gap-2">
+                      <img
+                        [src]="reply.commentCreator.photo"
+                        [alt]="reply.commentCreator.name"
+                        class="h-8 w-8 shrink-0 rounded-full border border-slate-100 object-cover"
+                      />
+
+                      <div class="min-w-0 flex-1">
+                        <div class="relative rounded-xl border border-slate-100 bg-slate-50 px-3 py-2.5">
+                          <div class="flex items-start justify-between gap-2">
+                            <div class="min-w-0">
+                              <h5 class="text-xs font-extrabold text-slate-900">
+                                {{ reply.commentCreator.name }}
+                              </h5>
+
+                              <p class="mt-0.5 text-[10px] font-medium text-slate-400">
+                                @{{ reply.commentCreator.username }}
+                              </p>
+                            </div>
+
+                            @if (reply.commentCreator._id === userData._id) {
+                              <div class="relative">
+                                <button
+                                  type="button"
+                                  (click)="showReplyMenu.set(showReplyMenu() === reply._id ? null : reply._id)"
+                                  class="flex h-7 w-7 items-center justify-center rounded-full text-slate-400 transition hover:bg-white hover:text-slate-700"
+                                >
+                                  <i class="fa-solid fa-ellipsis"></i>
+                                </button>
+
+                                @if (showReplyMenu() === reply._id) {
+                                  <div class="absolute right-0 top-8 z-50 w-40 rounded-xl border border-slate-100 bg-white p-1.5 shadow-xl">
+                                    <button
+                                      type="button"
+                                      (click)="startEditReply(reply)"
+                                      class="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium text-slate-700 transition hover:bg-blue-50 hover:text-blue-600"
+                                    >
+                                      <i class="fa-regular fa-pen-to-square"></i>
+                                      Edit reply
+                                    </button>
+
+                                    <button
+                                      type="button"
+                                      (click)="deleteReply(comment._id, reply._id)"
+                                      class="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium text-red-500 transition hover:bg-red-50"
+                                    >
+                                      <i class="fa-regular fa-trash-can"></i>
+                                      Delete reply
+                                    </button>
+                                  </div>
+                                }
+                              </div>
+                            }
+                          </div>
+
+                          @if (editReplyId() === reply._id) {
+                            <form
+                              (submit)="submitEditReply($event, reply._id)"
+                              class="mt-3 space-y-3"
+                            >
+                              <textarea
+                                [formControl]="editReplyInput"
+                                rows="2"
+                                class="w-full resize-none rounded-lg border border-blue-200 bg-white p-3 text-xs text-slate-700 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-50"
+                                placeholder="Edit your reply..."
+                              ></textarea>
+
+                              @if (editReplyImagePreview()) {
+                                <div class="relative overflow-hidden rounded-lg border border-slate-200 bg-white">
+                                  <img
+                                    [src]="editReplyImagePreview()"
+                                    alt="Reply image preview"
+                                    class="max-h-[180px] w-full object-contain"
+                                  />
+
+                                  <button
+                                    type="button"
+                                    (click)="editReplySelectedImage.set(null); editReplyImagePreview.set(null)"
+                                    class="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-lg bg-white text-red-500 shadow-md transition hover:bg-red-50"
+                                  >
+                                    <i class="fa-solid fa-xmark"></i>
+                                  </button>
+                                </div>
+                              }
+
+                              <label class="flex cursor-pointer items-center gap-2 rounded-lg border border-dashed border-blue-200 bg-white px-3 py-2 text-[11px] font-bold text-blue-600 transition hover:bg-blue-50">
+                                <i class="fa-regular fa-image"></i>
+                                Change Reply Image
+
+                                <input
+                                  type="file"
+                                  accept="image/*"
+                                  hidden
+                                  (change)="selectEditReplyImage($event)"
+                                />
+                              </label>
+
+                              <div class="flex justify-end gap-2">
+                                <button
+                                  type="button"
+                                  (click)="cancelEditReply()"
+                                  [disabled]="isUpdatingReply()"
+                                  class="rounded-lg border border-slate-200 px-3 py-2 text-[11px] font-bold text-slate-600 transition hover:bg-slate-100 disabled:opacity-50"
+                                >
+                                  Cancel
+                                </button>
+
+                                <button
+                                  type="submit"
+                                  [disabled]="isUpdatingReply()"
+                                  class="flex items-center gap-2 rounded-lg bg-blue-600 px-3 py-2 text-[11px] font-bold text-white transition hover:bg-blue-700 disabled:opacity-50"
+                                >
+                                  @if (isUpdatingReply()) {
+                                    <i class="fa-solid fa-spinner animate-spin"></i>
+                                    Saving...
+                                  } @else {
+                                    <i class="fa-solid fa-check"></i>
+                                    Save
+                                  }
+                                </button>
+                              </div>
+                            </form>
+                          } @else {
+                            <p class="mt-2 break-words text-xs leading-5 text-slate-700">
+                              {{ reply.content }}
+                            </p>
+
+                            @if (reply.image) {
+                              <div class="mt-2 overflow-hidden rounded-lg border border-slate-200">
+                                <img
+                                  [src]="reply.image"
+                                  alt="Reply image"
+                                  class="max-h-[250px] w-full object-contain"
+                                  loading="lazy"
+                                />
+                              </div>
+                            }
+                          }
+                        </div>
+
+                        <div class="mt-2 flex flex-wrap items-center gap-4 px-1">
+                          <span class="text-[10px] font-medium text-slate-400">
+                            <i class="fa-regular fa-clock mr-1"></i>
+                            {{ reply.createdAt | timeAgo: currentTime() }}
+                          </span>
+
+                          <button
+                            type="button"
+                            (click)="likeUnlikeReply(comment._id, reply._id)"
+                            [ngClass]="{
+                              'text-blue-600': reply.likes.includes(userData._id),
+                              'text-slate-500': !reply.likes.includes(userData._id)
+                            }"
+                            class="inline-flex items-center gap-1 text-[10px] font-bold transition hover:text-blue-600"
+                          >
+                            <i class="fa-regular fa-thumbs-up"></i>
+                            Like
+                            <span class="text-slate-400">({{ reply.likes.length }})</span>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  }
+                } @else {
+                  <p class="py-2 text-xs text-slate-400">No replies yet.</p>
+                }
+              </div>
+            }
+          </div>
+        </div>
+      }
+    }
+  </div>
+
+  <!-- Create Comment Form -->
+  <form (submit)="submitCreate($event)">
+    <div class="border-t border-slate-100 bg-slate-50/50 px-4 py-5 sm:px-5">
+      <div class="flex items-start gap-3">
+        <img
+          [src]="userData.photo"
+          [alt]="userData.name"
+          class="h-10 w-10 shrink-0 rounded-full border-2 border-white object-cover shadow-sm"
+        />
+
+        <div class="min-w-0 flex-1">
+          <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-300 focus-within:border-blue-300 focus-within:shadow-md focus-within:shadow-blue-500/5">
+            <textarea
+              [formControl]="bodyInput"
+              rows="2"
+              placeholder="Share your thoughts..."
+              class="w-full resize-none border-0 bg-transparent px-4 py-3 text-sm text-slate-700 outline-none placeholder:text-slate-400 focus:ring-0"
+            ></textarea>
+
+            @if (imagePreview()) {
+              <div class="group relative mx-3 mb-3 overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 shadow-sm">
+                <img
+                  [src]="imagePreview()"
+                  alt="Comment image preview"
+                  class="max-h-[420px] w-full object-contain transition-transform duration-500 group-hover:scale-[1.02]"
+                />
+
+                <button
+                  type="button"
+                  (click)="removeImage()"
+                  class="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-xl bg-white/90 text-slate-600 shadow-lg transition-all duration-300 hover:scale-110 hover:bg-rose-500 hover:text-white"
+                  aria-label="Remove image"
+                >
+                  <i class="fa-solid fa-xmark"></i>
+                </button>
+              </div>
+            }
+
+            <div class="flex items-center justify-between border-t border-slate-100 px-3 py-2">
+              <div class="flex items-center gap-1">
+                <label
+                  for="commentImage"
+                  class="flex h-9 cursor-pointer items-center gap-2 rounded-xl px-3 text-xs font-bold text-slate-500 transition hover:bg-blue-50 hover:text-blue-600"
+                  title="Attach image"
+                >
+                  <i class="fa-regular fa-image text-base"></i>
+                  <span>Photo</span>
+                </label>
+
+                <input
+                  (change)="selectImg($event)"
+                  id="commentImage"
+                  type="file"
+                  accept="image/*"
+                  class="hidden"
+                />
+
+                <button
+                  type="button"
+                  class="flex h-9 w-9 items-center justify-center rounded-xl text-slate-400 transition hover:bg-blue-50 hover:text-blue-600"
+                  title="Add emoji"
+                >
+                  <i class="fa-regular fa-face-smile text-base"></i>
+                </button>
+              </div>
+
+              <button
+                type="submit"
+                [disabled]="isCreatingComment()"
+                class="flex h-9 items-center gap-2 rounded-xl bg-blue-600 px-4 text-xs font-bold text-white shadow-sm transition duration-300 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-md active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                <span>Send</span>
+                <i class="fa-solid fa-paper-plane text-[11px]"></i>
+              </button>
+            </div>
+          </div>
+
+          <p class="mt-2 px-1 text-[10px] text-slate-400">
+            Be respectful and keep the conversation friendly.
+          </p>
+        </div>
+      </div>
+    </div>
+  </form>
+</section>

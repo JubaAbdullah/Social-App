@@ -1,0 +1,28 @@
+
+<div
+  class="min-h-screen bg-[var(--app-bg)] text-[var(--app-text)] transition-colors duration-300"
+>
+  <div
+    class="mx-auto grid max-w-8xl grid-cols-1 gap-5 px-4 py-6 sm:px-6 lg:grid-cols-12 lg:px-8 xl:gap-6"
+  >
+    <!-- Left Feed -->
+    <aside class="hidden lg:col-span-3 lg:block">
+      <app-left-side-feed
+        (showAllPosts)="centerFeed.showAllPosts()"
+        (showSavedPosts)="loadSavedPosts()"
+        (showMyPosts)="loadMyPosts()"
+        (showCommunitiesPosts)="centerFeed.getCommunitiesPosts()"
+      ></app-left-side-feed>
+    </aside>
+
+    <!-- Center Feed -->
+    <main class="min-w-0 lg:col-span-9 xl:col-span-6">
+      <app-center-feed #centerFeed></app-center-feed>
+    </main>
+
+    <!-- Right Feed -->
+    <aside class="hidden xl:col-span-3 xl:block">
+      <app-right-side-feed></app-right-side-feed>
+    </aside>
+  </div>
+</div>

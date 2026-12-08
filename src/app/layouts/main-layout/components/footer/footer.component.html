@@ -1,0 +1,184 @@
+
+<footer
+  class="footer-theme relative overflow-hidden border-t border-slate-200 bg-white text-slate-700 transition-colors duration-300 dark:border-slate-700 dark:bg-[#0B1730] dark:text-white"
+>
+  <!-- Background Effects -->
+  <div
+    class="pointer-events-none absolute -left-32 -top-32 h-80 w-80 rounded-full bg-blue-500/10 blur-[100px]"
+  ></div>
+  <div
+    class="pointer-events-none absolute -bottom-32 -right-20 h-80 w-80 rounded-full bg-sky-500/10 blur-[100px]"
+  ></div>
+
+  <div class="relative mx-auto max-w-7xl px-5 pb-7 pt-14 sm:px-8 lg:px-10">
+
+    <!-- Top Section -->
+    <div
+      class="grid grid-cols-1 gap-10 border-b border-slate-200 pb-10 dark:border-white/10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-10 lg:pb-12"
+    >
+
+      <!-- Brand -->
+      <div class="lg:col-span-5">
+        <a routerLink="/feed" class="group inline-flex items-center gap-3">
+          <div
+            class="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#1762A6] to-[#102A56] text-xl font-black text-white shadow-lg shadow-blue-600/20 transition duration-300 group-hover:rotate-6 group-hover:scale-105"
+          >
+            J
+          </div>
+
+          <span class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+            J<span class="text-blue-600 dark:text-blue-400">@</span>CODE
+          </span>
+        </a>
+
+        <p class="mt-5 max-w-sm text-sm leading-7 text-slate-500 dark:text-slate-400">
+          A place where developers connect, share ideas, and grow together.
+          Build connections, share your journey, and be part of something bigger.
+        </p>
+
+        <!-- Social Links -->
+        <div class="mt-7 flex items-center gap-3">
+          <a
+            href="https://github.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            class="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-600 transition duration-300 hover:-translate-y-1 hover:border-blue-400/50 hover:bg-blue-50 hover:text-blue-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:bg-blue-500/10 dark:hover:text-blue-400"
+          >
+            <i class="fa-brands fa-github text-lg"></i>
+          </a>
+
+          <a
+            href="https://linkedin.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            class="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-600 transition duration-300 hover:-translate-y-1 hover:border-blue-400/50 hover:bg-blue-50 hover:text-blue-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:bg-blue-500/10 dark:hover:text-blue-400"
+          >
+            <i class="fa-brands fa-linkedin-in text-lg"></i>
+          </a>
+
+          <a
+            href="https://instagram.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+            class="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-600 transition duration-300 hover:-translate-y-1 hover:border-blue-400/50 hover:bg-blue-50 hover:text-blue-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:bg-blue-500/10 dark:hover:text-blue-400"
+          >
+            <i class="fa-brands fa-instagram text-lg"></i>
+          </a>
+
+          <a
+            href="https://x.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="X"
+            class="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-600 transition duration-300 hover:-translate-y-1 hover:border-blue-400/50 hover:bg-blue-50 hover:text-blue-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:bg-blue-500/10 dark:hover:text-blue-400"
+          >
+            <i class="fa-brands fa-x-twitter text-lg"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <div class="lg:col-span-2">
+        <h3 class="mb-6 text-sm font-bold tracking-wider text-slate-900 dark:text-white">
+          NAVIGATION
+        </h3>
+
+        <ul class="space-y-4 text-sm text-slate-500 dark:text-slate-400">
+          <li>
+            <a routerLink="/feed" class="inline-block transition hover:translate-x-1 hover:text-blue-600 dark:hover:text-blue-400">
+              Home
+            </a>
+          </li>
+
+          <li>
+            <a
+              [routerLink]="['/profile', userData()._id]"
+              class="inline-block transition hover:translate-x-1 hover:text-blue-600 dark:hover:text-blue-400"
+            >
+              My Profile
+            </a>
+          </li>
+
+          <li>
+            <a routerLink="/notifications" class="inline-block transition hover:translate-x-1 hover:text-blue-600 dark:hover:text-blue-400">
+              Notifications
+            </a>
+          </li>
+
+          <li>
+            <a routerLink="/settings" class="inline-block transition hover:translate-x-1 hover:text-blue-600 dark:hover:text-blue-400">
+              Settings
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Explore -->
+      <div class="lg:col-span-2">
+        <h3 class="mb-6 text-sm font-bold tracking-wider text-slate-900 dark:text-white">
+          EXPLORE
+        </h3>
+
+        <ul class="space-y-4 text-sm text-slate-500 dark:text-slate-400">
+          <li>
+            <a class="inline-block cursor-pointer transition hover:translate-x-1 hover:text-blue-600 dark:hover:text-blue-400">
+              Community Feed
+            </a>
+          </li>
+
+          <li>
+            <a class="inline-block cursor-pointer transition hover:translate-x-1 hover:text-blue-600 dark:hover:text-blue-400">
+              Following
+            </a>
+          </li>
+
+          <li>
+            <a class="inline-block cursor-pointer transition hover:translate-x-1 hover:text-blue-600 dark:hover:text-blue-400">
+              Saved Posts
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Stay Connected -->
+      <div class="lg:col-span-3">
+        <h3 class="mb-6 text-sm font-bold tracking-wider text-slate-900 dark:text-white">
+          STAY CONNECTED
+        </h3>
+
+        <p class="text-sm leading-7 text-slate-500 dark:text-slate-400">
+          Stay connected with the community and never miss what's happening.
+        </p>
+
+        <div
+          class="mt-5 flex items-center gap-3 rounded-xl border border-blue-100 bg-blue-50 px-4 py-3 dark:border-white/10 dark:bg-white/5"
+        >
+          <i class="fa-solid fa-code text-blue-600 dark:text-blue-400"></i>
+          <span class="text-sm font-medium text-slate-700 dark:text-slate-300">
+            Connect. Share. Grow.
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Section -->
+    <div
+      class="flex flex-col items-center justify-between gap-4 pt-7 text-center sm:flex-row sm:text-left"
+    >
+      <p class="text-xs text-slate-500 dark:text-slate-500">
+        © {{ currentYear }}
+        <span class="font-bold text-slate-700 dark:text-slate-300">J@CODE</span>.
+        All rights reserved.
+      </p>
+
+      <div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-500">
+        <span>Made with</span>
+        <i class="fa-solid fa-heart text-blue-600 dark:text-blue-400"></i>
+        <span>for the developer community</span>
+      </div>
+    </div>
+  </div>
+</footer>

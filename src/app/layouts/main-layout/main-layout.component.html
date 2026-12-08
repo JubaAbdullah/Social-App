@@ -1,0 +1,28 @@
+
+<app-navbar></app-navbar>
+
+<router-outlet></router-outlet>
+
+<app-footer></app-footer>
+
+@if (showGoToTop()) {
+  <button
+    type="button"
+    (click)="goToTop()"
+    aria-label="Go to top"
+    title="Go to top"
+    class="cursor-pointer
+            fixed bottom-6 right-6 z-[999]
+           flex h-14 w-14 items-center justify-center
+           rounded-full
+           bg-gradient-to-br from-[#1762A6] to-[#102A56]
+           text-white
+           shadow-[0_8px_25px_rgba(23,98,166,0.35)]
+           transition-all duration-300
+           hover:-translate-y-1 hover:scale-110
+           hover:shadow-[0_12px_30px_rgba(23,98,166,0.5)]
+           active:scale-95"
+  >
+    <i class="fa-solid fa-arrow-up text-xl"></i>
+  </button>
+}
